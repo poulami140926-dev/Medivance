@@ -77,7 +77,7 @@ body { font-family: Inter, sans-serif; }
           </div>
         @endif
 
-        <form action="#" method="POST" id="adminLoginForm" class="space-y-4">
+        <form action="{{ route('admin.login.submit') }}" method="POST" id="adminLoginForm" class="space-y-4">
           @csrf
 
           <div>

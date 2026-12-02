@@ -112,16 +112,19 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
     <div class="flex items-center gap-3 rounded-lg bg-white/5 p-3">
       <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gold font-bold text-navy">AD</div>
       <div class="min-w-0 flex-1">
-        <p class="text-xs font-semibold text-white">Admin User</p>
+        <p class="text-xs font-semibold text-white">{{ auth()->user()->name }}</p>
         <p class="text-[10px] text-slate-400">Super Administrator</p>
       </div>
-      <a href="{{ route('admin.login') }}" title="Sign Out" class="rounded-md p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-gold">
+      <form method="POST" action="{{ route('admin.logout') }}">
+        @csrf
+        <button type="submit" title="Sign Out" class="rounded-md p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-gold">
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
           <polyline points="16 17 21 12 16 7"/>
           <line x1="21" y1="12" x2="9" y2="12"/>
         </svg>
-      </a>
+        </button>
+      </form>
     </div>
   </div>
 </aside>
