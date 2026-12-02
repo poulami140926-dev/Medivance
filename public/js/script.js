@@ -177,36 +177,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================
-       ADMISSION FORM
-    ===================================== */
-
-    const admissionForm = document.getElementById("admissionForm");
-
-    if (admissionForm) {
-
-        admissionForm.addEventListener("submit", function (e) {
-
-            e.preventDefault();
-
-            const formMessage = document.getElementById("formMessage");
-
-            if (formMessage) {
-
-                formMessage.innerHTML =
-                    '<span class="text-success fw-bold">' +
-                    'Thank you! Your enquiry form is ready for backend integration.' +
-                    '</span>';
-
-            }
-
-            admissionForm.reset();
-
-        });
-
-    }
-
-
-    /* =====================================
        MOBILE NAVIGATION
     ===================================== */
 

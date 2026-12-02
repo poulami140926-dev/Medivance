@@ -10,36 +10,42 @@
       Get expert guidance for NEET & JEE preparation.
     </p>
 
-    <form id="admissionForm" method="POST" action="#">
+    <form id="popupEnquiryForm" method="POST" action="{{ route('enquiries.home-popup') }}">
       @csrf
+      @include('partials.enquiry-feedback', ['formKey' => 'popup'])
+      @include('partials.enquiry-honeypot', ['formKey' => 'popup'])
       <div class="row g-3">
         <div class="col-md-6">
-          <input type="text" name="name" class="form-control" placeholder="Full Name" required />
+          <input type="text" name="popup[name]" value="{{ old('popup.name') }}"
+            class="form-control" placeholder="Full Name" required />
         </div>
 
         <div class="col-md-6">
-          <input type="email" name="email" class="form-control" placeholder="Email Address" required />
+          <input type="email" name="popup[email]" value="{{ old('popup.email') }}"
+            class="form-control" placeholder="Email Address" required />
         </div>
 
         <div class="col-md-6">
-          <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required />
+          <input type="tel" name="popup[phone]" value="{{ old('popup.phone') }}"
+            class="form-control" placeholder="Phone Number" required />
         </div>
 
         <div class="col-md-6">
-          <input type="text" name="city" class="form-control" placeholder="City" required />
+          <input type="text" name="popup[city]" value="{{ old('popup.city') }}"
+            class="form-control" placeholder="City" required />
         </div>
 
         <div class="col-12">
-          <select name="course" class="form-select" required>
+          <select name="popup[course]" class="form-select" required>
             <option value="">Select Course</option>
-            <option>MEDI-NURTURE</option>
-            <option>MEDI-ACHIEVER</option>
-            <option>MEDI-ASPIRE NEET</option>
-            <option>MEDI-TARGET NEET</option>
-            <option>MEDI-RANKER NEET</option>
-            <option>MEDI-ASPIRE JEE</option>
-            <option>MEDI-TARGET JEE</option>
-            <option>MEDI-RANKER JEE</option>
+            <option @selected(old('popup.course') === 'MEDI-NURTURE')>MEDI-NURTURE</option>
+            <option @selected(old('popup.course') === 'MEDI-ACHIEVER')>MEDI-ACHIEVER</option>
+            <option @selected(old('popup.course') === 'MEDI-ASPIRE NEET')>MEDI-ASPIRE NEET</option>
+            <option @selected(old('popup.course') === 'MEDI-TARGET NEET')>MEDI-TARGET NEET</option>
+            <option @selected(old('popup.course') === 'MEDI-RANKER NEET')>MEDI-RANKER NEET</option>
+            <option @selected(old('popup.course') === 'MEDI-ASPIRE JEE')>MEDI-ASPIRE JEE</option>
+            <option @selected(old('popup.course') === 'MEDI-TARGET JEE')>MEDI-TARGET JEE</option>
+            <option @selected(old('popup.course') === 'MEDI-RANKER JEE')>MEDI-RANKER JEE</option>
           </select>
         </div>
 

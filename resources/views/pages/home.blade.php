@@ -4,43 +4,40 @@
 
 @section('content')
 <!-- HERO SLIDER -->
+@if ($slides->isNotEmpty())
   <section class="hero-section">
-    <div id="mainHeroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5500">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#mainHeroSlider" data-bs-slide-to="0" class="active"></button>
-        <button type="button" data-bs-target="#mainHeroSlider" data-bs-slide-to="1"></button>
-        <button type="button" data-bs-target="#mainHeroSlider" data-bs-slide-to="2"></button>
-        <button type="button" data-bs-target="#mainHeroSlider" data-bs-slide-to="3"></button>
-      </div>
+    <div id="mainHeroSlider" class="carousel slide carousel-fade" @if ($slides->count() > 1) data-bs-ride="carousel" data-bs-interval="5500" @endif>
+      @if ($slides->count() > 1)
+        <div class="carousel-indicators">
+          @foreach ($slides as $slide)
+            <button type="button" data-bs-target="#mainHeroSlider" data-bs-slide-to="{{ $loop->index }}"
+              class="{{ $loop->first ? 'active' : '' }}" aria-label="Slide {{ $loop->iteration }}"></button>
+          @endforeach
+        </div>
+      @endif
 
       <div class="carousel-inner">
-        <div class="carousel-item active">
-          <img src="{{ asset('img/s1.png') }}" class="d-block w-100 hero-slide-img" alt="Medivance Banner 1" />
-        </div>
-
-        <div class="carousel-item">
-          <img src="{{ asset('img/s2.png') }}" class="d-block w-100 hero-slide-img" alt="Medivance Banner 2" />
-        </div>
-
-        <div class="carousel-item">
-          <img src="{{ asset('img/s3.png') }}" class="d-block w-100 hero-slide-img" alt="Medivance Banner 3" />
-        </div>
-
-        <div class="carousel-item">
-          <img src="{{ asset('img/s4.png') }}" class="d-block w-100 hero-slide-img" alt="Medivance Banner 4" />
-        </div>
+        @foreach ($slides as $slide)
+          <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
+            <img src="{{ $slide->image_url }}" class="d-block w-100 hero-slide-img" alt="{{ $slide->alt_text }}" />
+          </div>
+        @endforeach
       </div>
-      <button class="carousel-control-prev hero-arrow" type="button" data-bs-target="#mainHeroSlider"
-        data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-      </button>
 
-      <button class="carousel-control-next hero-arrow" type="button" data-bs-target="#mainHeroSlider"
-        data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-      </button>
+      @if ($slides->count() > 1)
+        <button class="carousel-control-prev hero-arrow" type="button" data-bs-target="#mainHeroSlider"
+          data-bs-slide="prev" aria-label="Previous slide">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next hero-arrow" type="button" data-bs-target="#mainHeroSlider"
+          data-bs-slide="next" aria-label="Next slide">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      @endif
     </div>
   </section>
+@endif
 
   <!-- QUICK LINKS -->
   <section class="quick-bar">
@@ -937,6 +934,7 @@
             </div>
           </div>
         </div>
+        
       </div>
     </div>
   </section>
@@ -1042,47 +1040,53 @@
           <div class="enquiry-box">
             <h4>Admission Enquiry</h4>
 
-            <form id="admissionForm">
-      @csrf
+            <form id="homeBottomEnquiryForm" method="POST" action="{{ route('enquiries.home-bottom') }}">
+              @csrf
+              @include('partials.enquiry-feedback', ['formKey' => 'home'])
+              @include('partials.enquiry-honeypot', ['formKey' => 'home'])
               <div class="row g-3">
                 <div class="col-md-6">
-                  <input type="text" class="form-control" placeholder="Student Name" required />
+                  <input type="text" name="home[name]" value="{{ old('home.name') }}"
+                    class="form-control" placeholder="Student Name" required />
                 </div>
 
                 <div class="col-md-6">
-                  <input type="tel" class="form-control" placeholder="Mobile Number" required />
+                  <input type="tel" name="home[phone]" value="{{ old('home.phone') }}"
+                    class="form-control" placeholder="Mobile Number" required />
                 </div>
 
                 <div class="col-12">
-                  <input type="email" class="form-control" placeholder="Email Address" />
+                  <input type="email" name="home[email]" value="{{ old('home.email') }}"
+                    class="form-control" placeholder="Email Address" />
                 </div>
 
                 <div class="col-md-6">
-                  <select class="form-select" required>
+                  <select name="home[course]" class="form-select" required>
                     <option value="">Select Course</option>
-                    <option>NEET</option>
-                    <option>JEE</option>
-                    <option>Foundation</option>
-                    <option>JEE Advanced</option>
+                    <option @selected(old('home.course') === 'NEET')>NEET</option>
+                    <option @selected(old('home.course') === 'JEE')>JEE</option>
+                    <option @selected(old('home.course') === 'Foundation')>Foundation</option>
+                    <option @selected(old('home.course') === 'JEE Advanced')>JEE Advanced</option>
                   </select>
                 </div>
 
                 <div class="col-md-6">
-                  <select class="form-select">
+                  <select name="home[current_class]" class="form-select">
                     <option value="">Select Class</option>
-                    <option>Class 6</option>
-                    <option>Class 7</option>
-                    <option>Class 8</option>
-                    <option>Class 9</option>
-                    <option>Class 10</option>
-                    <option>Class 11</option>
-                    <option>Class 12</option>
-                    <option>Dropper</option>
+                    <option @selected(old('home.current_class') === 'Class 6')>Class 6</option>
+                    <option @selected(old('home.current_class') === 'Class 7')>Class 7</option>
+                    <option @selected(old('home.current_class') === 'Class 8')>Class 8</option>
+                    <option @selected(old('home.current_class') === 'Class 9')>Class 9</option>
+                    <option @selected(old('home.current_class') === 'Class 10')>Class 10</option>
+                    <option @selected(old('home.current_class') === 'Class 11')>Class 11</option>
+                    <option @selected(old('home.current_class') === 'Class 12')>Class 12</option>
+                    <option @selected(old('home.current_class') === 'Dropper')>Dropper</option>
                   </select>
                 </div>
 
                 <div class="col-12">
-                  <textarea class="form-control" rows="3" placeholder="Your Message"></textarea>
+                  <textarea name="home[message]" class="form-control" rows="3"
+                    placeholder="Your Message">{{ old('home.message') }}</textarea>
                 </div>
 
                 <div class="col-12">
@@ -1092,7 +1096,6 @@
                 </div>
               </div>
 
-              <div id="formMessage" class="small mt-3"></div>
             </form>
           </div>
         </div>

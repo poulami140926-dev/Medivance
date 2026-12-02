@@ -1,0 +1,136 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Enquiry;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class EnquirySubmissionTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_home_and_contact_pages_point_forms_to_submission_routes(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('action="'.route('enquiries.home-popup').'"', false)
+            ->assertSee('action="'.route('enquiries.home-bottom').'"', false)
+            ->assertSee('name="popup[website]"', false)
+            ->assertSee('name="home[website]"', false);
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('action="'.route('enquiries.contact').'"', false)
+            ->assertSee('name="contact[website]"', false);
+    }
+
+    public function test_home_popup_submission_is_saved_with_its_source(): void
+    {
+        $this->post(route('enquiries.home-popup'), [
+            'popup' => [
+                'name' => 'Asha Student',
+                'email' => 'asha@example.test',
+                'phone' => '9876543210',
+                'city' => 'Arambagh',
+                'course' => 'NEET',
+                'website' => '',
+            ],
+        ])->assertRedirect(route('home'))
+            ->assertSessionHas('enquiry_success_popup');
+
+        $this->assertDatabaseHas('enquiries', [
+            'name' => 'Asha Student',
+            'email' => 'asha@example.test',
+            'phone' => '9876543210',
+            'city' => 'Arambagh',
+            'course' => 'NEET',
+            'source_page' => 'Home',
+            'source_form' => 'Admission popup',
+        ]);
+    }
+
+    public function test_home_bottom_and_contact_forms_save_their_source_and_details(): void
+    {
+        $this->post(route('enquiries.home-bottom'), [
+            'home' => [
+                'name' => 'Ravi Student',
+                'phone' => '9876543211',
+                'course' => 'JEE',
+                'current_class' => 'Class 12',
+                'message' => 'Please call in the evening.',
+                'website' => '',
+            ],
+        ])->assertRedirect(route('home').'#contact');
+
+        $this->post(route('enquiries.contact'), [
+            'contact' => [
+                'name' => 'Mira Student',
+                'parent_name' => 'Mira Parent',
+                'phone' => '9876543212',
+                'email' => 'mira@example.test',
+                'current_class' => 'Class XI',
+                'course' => 'NEET-UG',
+                'learning_mode' => 'Offline',
+                'enquiry_type' => 'New Admission',
+                'message' => 'Please share the batch schedule.',
+                'website' => '',
+            ],
+        ])->assertRedirect(route('contact').'#contact-enquiry-form');
+
+        $this->assertDatabaseHas('enquiries', [
+            'name' => 'Ravi Student',
+            'current_class' => 'Class 12',
+            'source_page' => 'Home',
+            'source_form' => 'Bottom enquiry form',
+        ]);
+        $this->assertDatabaseHas('enquiries', [
+            'name' => 'Mira Student',
+            'parent_name' => 'Mira Parent',
+            'learning_mode' => 'Offline',
+            'source_page' => 'Contact',
+            'source_form' => 'Contact page form',
+        ]);
+    }
+
+    public function test_honeypot_submission_is_rejected_without_saving_an_enquiry(): void
+    {
+        $this->from(route('home'))->post(route('enquiries.home-bottom'), [
+            'home' => [
+                'name' => 'Bot',
+                'phone' => '9876543210',
+                'course' => 'NEET',
+                'website' => 'https://spam.example.test',
+            ],
+        ])->assertRedirect(route('home').'#contact')
+            ->assertSessionHasErrorsIn('home', 'home.website');
+
+        $this->assertDatabaseCount('enquiries', 0);
+    }
+
+    public function test_admin_can_view_enquiries_and_their_form_source(): void
+    {
+        Enquiry::create([
+            'name' => 'Admin View Student',
+            'phone' => '9876543213',
+            'course' => 'Foundation',
+            'source_page' => 'Home',
+            'source_form' => 'Bottom enquiry form',
+            'message' => 'Send course details.',
+        ]);
+
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.enquiries.index'))
+            ->assertOk()
+            ->assertSee('Admin View Student')
+            ->assertSee('Home · Bottom enquiry form')
+            ->assertSee('Send course details.');
+
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Admin View Student');
+    }
+}

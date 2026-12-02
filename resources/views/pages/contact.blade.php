@@ -122,93 +122,96 @@
                                 assist you with the right programme.
                             </p>
 
-                            <form id="medivanceContactForm">
-      @csrf
+                            <form id="contact-enquiry-form" method="POST" action="{{ route('enquiries.contact') }}">
+                                @csrf
+                                @include('partials.enquiry-feedback', ['formKey' => 'contact'])
+                                @include('partials.enquiry-honeypot', ['formKey' => 'contact'])
 
                                 <div class="row g-3">
 
                                     <div class="col-md-6">
                                         <label class="form-label">Student Name *</label>
-                                        <input type="text" class="form-control" name="studentName"
-                                            placeholder="Enter student name" required>
+                                        <input type="text" class="form-control" name="contact[name]"
+                                            value="{{ old('contact.name') }}" placeholder="Enter student name" required>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Parent / Guardian Name</label>
-                                        <input type="text" class="form-control" name="parentName"
-                                            placeholder="Enter parent name">
+                                        <input type="text" class="form-control" name="contact[parent_name]"
+                                            value="{{ old('contact.parent_name') }}" placeholder="Enter parent name">
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Mobile Number *</label>
-                                        <input type="tel" class="form-control" name="mobile"
+                                        <input type="tel" class="form-control" name="contact[phone]"
+                                            value="{{ old('contact.phone') }}"
                                             placeholder="10 digit mobile number" pattern="[0-9]{10}" maxlength="10"
                                             inputmode="numeric" required>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Email Address</label>
-                                        <input type="email" class="form-control" name="email"
-                                            placeholder="Enter email address">
+                                        <input type="email" class="form-control" name="contact[email]"
+                                            value="{{ old('contact.email') }}" placeholder="Enter email address">
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Current Class *</label>
-                                        <select class="form-select" name="currentClass" required>
+                                        <select class="form-select" name="contact[current_class]" required>
                                             <option value="">Select Class</option>
-                                            <option>Class VII</option>
-                                            <option>Class VIII</option>
-                                            <option>Class IX</option>
-                                            <option>Class X</option>
-                                            <option>Class XI</option>
-                                            <option>Class XII</option>
-                                            <option>Class XII Passed</option>
-                                            <option>Graduate</option>
-                                            <option>Other</option>
+                                            <option @selected(old('contact.current_class') === 'Class VII')>Class VII</option>
+                                            <option @selected(old('contact.current_class') === 'Class VIII')>Class VIII</option>
+                                            <option @selected(old('contact.current_class') === 'Class IX')>Class IX</option>
+                                            <option @selected(old('contact.current_class') === 'Class X')>Class X</option>
+                                            <option @selected(old('contact.current_class') === 'Class XI')>Class XI</option>
+                                            <option @selected(old('contact.current_class') === 'Class XII')>Class XII</option>
+                                            <option @selected(old('contact.current_class') === 'Class XII Passed')>Class XII Passed</option>
+                                            <option @selected(old('contact.current_class') === 'Graduate')>Graduate</option>
+                                            <option @selected(old('contact.current_class') === 'Other')>Other</option>
                                         </select>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Interested Course *</label>
-                                        <select class="form-select" name="course" required>
+                                        <select class="form-select" name="contact[course]" required>
                                             <option value="">Select Course</option>
-                                            <option>NEET-UG</option>
-                                            <option>JEE Main & Advanced</option>
-                                            <option>Foundation Programme</option>
-                                            <option>CBSE & Board Excellence</option>
-                                            <option>Olympiad Excellence</option>
-                                            <option>GATE Engineering Prep</option>
-                                            <option>UPSC Civil Services</option>
-                                            <option>M-STAR Scholarship Test 2026</option>
+                                            <option @selected(old('contact.course') === 'NEET-UG')>NEET-UG</option>
+                                            <option @selected(old('contact.course') === 'JEE Main & Advanced')>JEE Main & Advanced</option>
+                                            <option @selected(old('contact.course') === 'Foundation Programme')>Foundation Programme</option>
+                                            <option @selected(old('contact.course') === 'CBSE & Board Excellence')>CBSE & Board Excellence</option>
+                                            <option @selected(old('contact.course') === 'Olympiad Excellence')>Olympiad Excellence</option>
+                                            <option @selected(old('contact.course') === 'GATE Engineering Prep')>GATE Engineering Prep</option>
+                                            <option @selected(old('contact.course') === 'UPSC Civil Services')>UPSC Civil Services</option>
+                                            <option @selected(old('contact.course') === 'M-STAR Scholarship Test 2026')>M-STAR Scholarship Test 2026</option>
                                         </select>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Learning Mode</label>
-                                        <select class="form-select" name="learningMode">
+                                        <select class="form-select" name="contact[learning_mode]">
                                             <option value="">Select Mode</option>
-                                            <option>Offline</option>
-                                            <option>Online</option>
-                                            <option>Hybrid</option>
+                                            <option @selected(old('contact.learning_mode') === 'Offline')>Offline</option>
+                                            <option @selected(old('contact.learning_mode') === 'Online')>Online</option>
+                                            <option @selected(old('contact.learning_mode') === 'Hybrid')>Hybrid</option>
                                         </select>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label">Enquiry Type</label>
-                                        <select class="form-select" name="enquiryType">
+                                        <select class="form-select" name="contact[enquiry_type]">
                                             <option value="">Select Enquiry</option>
-                                            <option>New Admission</option>
-                                            <option>Course Fees</option>
-                                            <option>M-STAR Scholarship</option>
-                                            <option>Test Series</option>
-                                            <option>Other</option>
+                                            <option @selected(old('contact.enquiry_type') === 'New Admission')>New Admission</option>
+                                            <option @selected(old('contact.enquiry_type') === 'Course Fees')>Course Fees</option>
+                                            <option @selected(old('contact.enquiry_type') === 'M-STAR Scholarship')>M-STAR Scholarship</option>
+                                            <option @selected(old('contact.enquiry_type') === 'Test Series')>Test Series</option>
+                                            <option @selected(old('contact.enquiry_type') === 'Other')>Other</option>
                                         </select>
                                     </div>
 
                                     <div class="col-12">
                                         <label class="form-label">Your Message</label>
-                                        <textarea class="form-control" name="message" rows="4"
-                                            placeholder="Write your message here..."></textarea>
+                                        <textarea class="form-control" name="contact[message]" rows="4"
+                                            placeholder="Write your message here...">{{ old('contact.message') }}</textarea>
                                     </div>
 
                                     <div class="col-12">
@@ -216,10 +219,6 @@
                                             Submit Enquiry
                                             <i class="fa-solid fa-arrow-right ms-2"></i>
                                         </button>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <div id="contactStatus" class="contact-status" role="status"></div>
                                     </div>
 
                                 </div>

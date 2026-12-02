@@ -69,11 +69,10 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
       </svg> Scholarships
     </a>
 
-    <a href="#" onclick="navigate('Enquiries',this)" class="nav-item">
+    <a href="{{ route('admin.enquiries.index') }}" class="nav-item {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M21 11.5a8.5 8.5 0 01-12 7.6L3 21l1.9-5.7A8.5 8.5 0 1112 20"/>
       </svg> Enquiries
-      <span class="ml-auto rounded-full bg-red-500/20 px-2 py-1 text-[10px] text-red-300">6</span>
     </a>
 
     <div class="px-3 pb-2 pt-7 text-[10px] font-bold uppercase tracking-widest text-slate-500">
@@ -86,11 +85,11 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
       </svg> Reviews
     </a>
 
-    <a href="#" onclick="navigate('Website Content',this)" class="nav-item">
+    <a href="{{ route('admin.slides.index') }}" class="nav-item {{ request()->routeIs('admin.slides.*') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="3" y="4" width="18" height="16" rx="2"/>
         <path d="M3 9h18M8 4v5"/>
-      </svg> Website Content
+      </svg> Home Slider
     </a>
 
     <a href="#" onclick="navigate('Reports',this)" class="nav-item">

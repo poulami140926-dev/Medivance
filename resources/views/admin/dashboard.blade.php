@@ -110,10 +110,10 @@
                 ];
               @endphp
 
-              @foreach ($months as [$label, $enrolled, $enquiries])
+              @foreach ($months as [$label, $enrolled, $enquiryValue])
                 <div class="relative flex h-full flex-1 items-end justify-center gap-1" title="{{ $label }}">
                   <div class="h-[{{ $enrolled }}%] w-2 rounded-t bg-navy sm:w-4"></div>
-                  <div class="h-[{{ $enquiries }}%] w-2 rounded-t bg-gold sm:w-4"></div>
+                  <div class="h-[{{ $enquiryValue }}%] w-2 rounded-t bg-gold sm:w-4"></div>
                 </div>
               @endforeach
             </div>
@@ -158,7 +158,7 @@
             <h3 class="text-sm font-bold text-navy">Recent Admission Enquiries</h3>
             <p class="mt-1 text-xs text-slate-400">Latest website enquiries</p>
           </div>
-          <button onclick="navigate('Enquiries')" class="text-xs font-semibold text-navy hover:underline">View All →</button>
+          <a href="{{ route('admin.enquiries.index') }}" class="text-xs font-semibold text-navy hover:underline">View All →</a>
         </div>
 
         <div class="overflow-x-auto">
@@ -173,46 +173,27 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-xs">
-              <tr class="hover:bg-slate-50">
-                <td class="px-5 py-4">
-                  <b>Aarav Sharma</b>
-                  <p class="mt-1 text-[10px] text-slate-400">aarav@email.com</p>
-                </td>
-                <td class="px-4 py-4">NEET Preparation</td>
-                <td class="px-4 py-4 text-slate-500">02 Dec 2026</td>
-                <td class="px-4 py-4"><span class="rounded-full bg-amber-50 px-3 py-1 text-[10px] font-semibold text-amber-700">Pending</span></td>
-                <td class="px-5 py-4 text-right"><button onclick="toast('Enquiry opened')" class="font-semibold text-navy">View</button></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-5 py-4">
-                  <b>Saanvi Patel</b>
-                  <p class="mt-1 text-[10px] text-slate-400">saanvi@email.com</p>
-                </td>
-                <td class="px-4 py-4">JEE Advanced</td>
-                <td class="px-4 py-4 text-slate-500">02 Dec 2026</td>
-                <td class="px-4 py-4"><span class="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-semibold text-blue-700">Contacted</span></td>
-                <td class="px-5 py-4 text-right"><button onclick="toast('Enquiry opened')" class="font-semibold text-navy">View</button></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-5 py-4">
-                  <b>Rohan Kumar</b>
-                  <p class="mt-1 text-[10px] text-slate-400">rohan@email.com</p>
-                </td>
-                <td class="px-4 py-4">CBSE Class XII</td>
-                <td class="px-4 py-4 text-slate-500">01 Dec 2026</td>
-                <td class="px-4 py-4"><span class="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-semibold text-emerald-700">Admitted</span></td>
-                <td class="px-5 py-4 text-right"><button onclick="toast('Student profile opened')" class="font-semibold text-navy">View</button></td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-5 py-4">
-                  <b>Meera Iyer</b>
-                  <p class="mt-1 text-[10px] text-slate-400">meera@email.com</p>
-                </td>
-                <td class="px-4 py-4">NEET Foundation</td>
-                <td class="px-4 py-4 text-slate-500">01 Dec 2026</td>
-                <td class="px-4 py-4"><span class="rounded-full bg-amber-50 px-3 py-1 text-[10px] font-semibold text-amber-700">Pending</span></td>
-                <td class="px-5 py-4 text-right"><button onclick="toast('Enquiry opened')" class="font-semibold text-navy">View</button></td>
-              </tr>
+              @forelse ($enquiries as $enquiry)
+                <tr class="hover:bg-slate-50">
+                  <td class="px-5 py-4">
+                    <b>{{ $enquiry->name }}</b>
+                    <p class="mt-1 text-[10px] text-slate-400">{{ $enquiry->email ?: $enquiry->phone }}</p>
+                    <p class="mt-1 text-[10px] text-slate-400">{{ $enquiry->source_page }} · {{ $enquiry->source_form }}</p>
+                  </td>
+                  <td class="px-4 py-4">{{ $enquiry->course ?: '—' }}</td>
+                  <td class="px-4 py-4 text-slate-500">{{ $enquiry->created_at->format('d M Y') }}</td>
+                  <td class="px-4 py-4">
+                    <span class="rounded-full bg-amber-50 px-3 py-1 text-[10px] font-semibold text-amber-700">New</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <a href="{{ route('admin.enquiries.index') }}" class="font-semibold text-navy">View</a>
+                  </td>
+                </tr>
+              @empty
+                <tr>
+                  <td colspan="5" class="px-5 py-8 text-center text-slate-500">No enquiries submitted yet.</td>
+                </tr>
+              @endforelse
             </tbody>
           </table>
         </div>
@@ -260,9 +241,9 @@
           </div>
         </div>
 
-        <button onclick="navigate('Enquiries')" class="mt-6 w-full rounded-lg border border-slate-200 py-2.5 text-xs font-semibold hover:bg-slate-50">
+        <a href="{{ route('admin.enquiries.index') }}" class="mt-6 block w-full rounded-lg border border-slate-200 py-2.5 text-center text-xs font-semibold hover:bg-slate-50">
           Open Follow-up List
-        </button>
+        </a>
       </div>
     </section>
 

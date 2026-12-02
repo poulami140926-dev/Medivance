@@ -30,9 +30,10 @@ Run the database migration and seed the configured admin account:
 ```bash
 php artisan migrate
 php artisan db:seed
+php artisan storage:link
 ```
 
-Sign in at `/admin/login`. Rerunning the seeder updates the configured admin account.
+Sign in at `/admin/login`, then use **Home Slider** to manage banners or **Enquiries** to view website submissions and which page/form they came from. Enquiry submissions are saved to the database; each public form includes a honeypot field and is rate-limited. Uploaded banner files use Laravel's public storage disk. Rerunning the seeder updates the configured admin account and only adds the default slider banners when none exist.
 
 ## Learning Laravel
 
