@@ -1,0 +1,278 @@
+﻿@extends('layouts.app')
+
+@section('title', 'Contact Us | Medivance Education')
+
+@section('content')
+<div class="contact-page">
+
+        <!-- HERO -->
+        <section class="contact-banner">
+            <img src="{{ asset('img/contact.png') }}" alt="Contact Medivance Education">
+        </section>
+
+        <!-- CONTACT INFORMATION -->
+        <section class="contact-section">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <span class="section-tag">CONTACT MEDIVANCE</span>
+                    <h2 class="section-title">We're Here to Help You</h2>
+                    <p class="section-desc">
+                        Connect with our team for admissions, courses,
+                        scholarship details and academic guidance.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- LEFT CONTACT DETAILS -->
+                    <div class="col-lg-5">
+                        <div class="contact-info-card">
+
+                            <h3>Contact Information</h3>
+                            <p class="info-intro">
+                                Get in touch with Medivance Education.
+                                We would be happy to assist you.
+                            </p>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h5>Our Address</h5>
+                                    <p>
+                                        Link Road, Arambagh,<br>
+                                        Hooghly, West Bengal
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h5>Call For Admission</h5>
+                                    <p>
+                                        <a href="tel:+916290197875">
+                                            +91 62901 97875
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <h5>WhatsApp Enquiry</h5>
+                                    <p>
+                                        <a href="https://wa.me/916290197875" target="_blank">
+                                            Chat With Our Team
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h5>Academic Enquiry</h5>
+                                    <p>
+                                        NEET | JEE | Foundation | Board |
+                                        M-STAR Scholarship
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="contact-social">
+                                <h5>Connect With Us</h5>
+
+                                <div class="social-icons">
+                                    <a href="#" aria-label="Facebook">
+                                        <i class="fa-brands fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" aria-label="Instagram">
+                                        <i class="fa-brands fa-instagram"></i>
+                                    </a>
+                                    <a href="https://wa.me/916290197875" target="_blank" aria-label="WhatsApp">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </a>
+                                    <a href="#" aria-label="YouTube">
+                                        <i class="fa-brands fa-youtube"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RIGHT ENQUIRY FORM -->
+                    <div class="col-lg-7">
+                        <div class="contact-form-card">
+
+                            <span class="section-tag">ADMISSION ENQUIRY</span>
+                            <h3>Send Us Your Enquiry</h3>
+                            <p class="form-intro">
+                                Please provide your details. Our team can
+                                assist you with the right programme.
+                            </p>
+
+                            <form id="medivanceContactForm">
+      @csrf
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Student Name *</label>
+                                        <input type="text" class="form-control" name="studentName"
+                                            placeholder="Enter student name" required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Parent / Guardian Name</label>
+                                        <input type="text" class="form-control" name="parentName"
+                                            placeholder="Enter parent name">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Mobile Number *</label>
+                                        <input type="tel" class="form-control" name="mobile"
+                                            placeholder="10 digit mobile number" pattern="[0-9]{10}" maxlength="10"
+                                            inputmode="numeric" required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" name="email"
+                                            placeholder="Enter email address">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Current Class *</label>
+                                        <select class="form-select" name="currentClass" required>
+                                            <option value="">Select Class</option>
+                                            <option>Class VII</option>
+                                            <option>Class VIII</option>
+                                            <option>Class IX</option>
+                                            <option>Class X</option>
+                                            <option>Class XI</option>
+                                            <option>Class XII</option>
+                                            <option>Class XII Passed</option>
+                                            <option>Graduate</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Interested Course *</label>
+                                        <select class="form-select" name="course" required>
+                                            <option value="">Select Course</option>
+                                            <option>NEET-UG</option>
+                                            <option>JEE Main & Advanced</option>
+                                            <option>Foundation Programme</option>
+                                            <option>CBSE & Board Excellence</option>
+                                            <option>Olympiad Excellence</option>
+                                            <option>GATE Engineering Prep</option>
+                                            <option>UPSC Civil Services</option>
+                                            <option>M-STAR Scholarship Test 2026</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Learning Mode</label>
+                                        <select class="form-select" name="learningMode">
+                                            <option value="">Select Mode</option>
+                                            <option>Offline</option>
+                                            <option>Online</option>
+                                            <option>Hybrid</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Enquiry Type</label>
+                                        <select class="form-select" name="enquiryType">
+                                            <option value="">Select Enquiry</option>
+                                            <option>New Admission</option>
+                                            <option>Course Fees</option>
+                                            <option>M-STAR Scholarship</option>
+                                            <option>Test Series</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label">Your Message</label>
+                                        <textarea class="form-control" name="message" rows="4"
+                                            placeholder="Write your message here..."></textarea>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button type="submit" class="contact-submit-btn">
+                                            Submit Enquiry
+                                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div id="contactStatus" class="contact-status" role="status"></div>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- GOOGLE MAP -->
+        <section class="contact-map-section">
+            <div class="container">
+
+                <div class="text-center mb-4">
+                    <span class="section-tag">OUR LOCATION</span>
+                    <h2 class="section-title">Visit Medivance Education</h2>
+                    <p class="section-desc">
+                        Find us at Link Road, Arambagh, Hooghly, West Bengal.
+                    </p>
+                </div>
+
+                <div class="map-card">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Link%20Road%2C%20Arambagh%2C%20Hooghly%2C%20West%20Bengal&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="420" style="border:0;" loading="lazy" allowfullscreen>
+                    </iframe>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BOTTOM CTA -->
+        <section class="contact-cta">
+            <div class="container text-center">
+                <span class="contact-tag">YOUR FUTURE STARTS HERE</span>
+
+                <h2>Dream Big. Learn Better. Achieve More.</h2>
+
+                <p>
+                    Take the first step towards NEET, JEE and academic excellence
+                    with Medivance Education.
+                </p>
+
+                <a href="tel:+916290197875" class="contact-call-btn">
+                    <i class="fa-solid fa-phone me-2"></i>
+                    Call +91 62901 97875
+                </a>
+            </div>
+        </section>
+
+    </div>
+@endsection
+

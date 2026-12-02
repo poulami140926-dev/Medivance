@@ -1,0 +1,13 @@
+<!-- TOP STRIP -->
+<div class="top-strip">
+  <div class="container d-flex justify-content-between">
+    <div>
+      <span><i class="bi bi-telephone me-1"></i> +91 8697573049</span>
+      <span class="ms-3"><i class="bi bi-envelope me-1"></i>info@medivanceedu.in</span>
+    </div>
+    <div>
+      <a href="{{ route('contact') }}">Admission Enquiry</a>
+      <a href="{{ route('login') }}">Student Login</a>
+    </div>
+  </div>
+</div>
