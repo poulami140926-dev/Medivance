@@ -35,6 +35,10 @@ php artisan storage:link
 
 Sign in at `/admin/login`, then use **Home Slider** to manage banners or **Enquiries** to view website submissions and which page/form they came from. Enquiry submissions are saved to the database; each public form includes a honeypot field and is rate-limited. Uploaded banner files use Laravel's public storage disk. Rerunning the seeder updates the configured admin account and only adds the default slider banners when none exist.
 
+## Deploying on Windows IIS
+
+Set the IIS site's physical path to the project's `public` directory, not the project root. Install IIS URL Rewrite and configure PHP with FastCGI; `public/web.config` routes application URLs through Laravel's `index.php`. Give the application-pool identity read access to the project and write access to `storage` and `bootstrap/cache`. If IIS still returns 403, verify the site's physical path and permissions, then check the IIS log's HTTP substatus for the specific denial.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
