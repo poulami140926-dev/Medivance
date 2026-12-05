@@ -21,6 +21,7 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('name="home[website]"', false)
             ->assertSee('img/medivance-qr.jpeg')
             ->assertSee('name="home[transaction_id]"', false)
+            ->assertSee('info@medivanceedu.in')
             ->assertSee('+91 62901 97875')
             ->assertDontSee('6290 197 875')
             ->assertSee('8697573049')
