@@ -89,6 +89,12 @@
                                 </div>
                             </div>
 
+                            <div class="contact-payment">
+                                <h5>Scan to Pay</h5>
+                                <img src="{{ asset('img/medivance-qr.jpeg') }}" alt="Medivance payment QR code">
+                                <p>Enter your transaction ID in the enquiry form after payment.</p>
+                            </div>
+
                             <div class="contact-social">
                                 <h5>Connect With Us</h5>
 
@@ -206,6 +212,13 @@
                                             <option @selected(old('contact.enquiry_type') === 'Test Series')>Test Series</option>
                                             <option @selected(old('contact.enquiry_type') === 'Other')>Other</option>
                                         </select>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label" for="contact-transaction-id">Transaction ID (if paid)</label>
+                                        <input id="contact-transaction-id" type="text" class="form-control"
+                                            name="contact[transaction_id]" value="{{ old('contact.transaction_id') }}"
+                                            placeholder="Enter your payment transaction ID">
                                     </div>
 
                                     <div class="col-12">

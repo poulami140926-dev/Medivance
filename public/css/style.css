@@ -3061,6 +3061,36 @@ img {
     color: var(--yellow);
 }
 
+.contact-payment {
+    margin: 30px 0 24px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-payment h5 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.contact-payment img {
+    display: block;
+    width: min(100%, 220px);
+    margin: 0 auto;
+    padding: 8px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.contact-payment p {
+    color: rgba(255, 255, 255, .8);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
 .contact-social {
     border-top: 1px solid rgba(255, 255, 255, .2);
     padding-top: 22px;

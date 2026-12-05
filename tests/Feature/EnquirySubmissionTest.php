@@ -23,7 +23,9 @@ class EnquirySubmissionTest extends TestCase
         $this->get(route('contact'))
             ->assertOk()
             ->assertSee('action="'.route('enquiries.contact').'"', false)
-            ->assertSee('name="contact[website]"', false);
+            ->assertSee('name="contact[website]"', false)
+            ->assertSee('img/medivance-qr.jpeg')
+            ->assertSee('name="contact[transaction_id]"', false);
     }
 
     public function test_home_popup_submission_is_saved_with_its_source(): void
@@ -74,6 +76,7 @@ class EnquirySubmissionTest extends TestCase
                 'course' => 'NEET-UG',
                 'learning_mode' => 'Offline',
                 'enquiry_type' => 'New Admission',
+                'transaction_id' => 'TXN-2026-1234',
                 'message' => 'Please share the batch schedule.',
                 'website' => '',
             ],
@@ -89,6 +92,7 @@ class EnquirySubmissionTest extends TestCase
             'name' => 'Mira Student',
             'parent_name' => 'Mira Parent',
             'learning_mode' => 'Offline',
+            'transaction_id' => 'TXN-2026-1234',
             'source_page' => 'Contact',
             'source_form' => 'Contact page form',
         ]);
@@ -117,6 +121,7 @@ class EnquirySubmissionTest extends TestCase
             'course' => 'Foundation',
             'source_page' => 'Home',
             'source_form' => 'Bottom enquiry form',
+            'transaction_id' => 'TXN-ADMIN-1234',
             'message' => 'Send course details.',
         ]);
 
@@ -127,6 +132,7 @@ class EnquirySubmissionTest extends TestCase
             ->assertOk()
             ->assertSee('Admin View Student')
             ->assertSee('Home · Bottom enquiry form')
+            ->assertSee('TXN-ADMIN-1234')
             ->assertSee('Send course details.');
 
         $this->get(route('admin.dashboard'))

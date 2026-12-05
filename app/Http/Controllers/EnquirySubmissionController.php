@@ -46,6 +46,7 @@ class EnquirySubmissionController extends Controller
             $field('current_class') => [$required('current_class'), 'string', 'max:100'],
             $field('learning_mode') => ['nullable', 'string', 'max:100'],
             $field('enquiry_type') => ['nullable', 'string', 'max:100'],
+            $field('transaction_id') => ['nullable', 'string', 'max:255'],
             $field('message') => ['nullable', 'string', 'max:5000'],
             $field('website') => ['nullable', 'prohibited'],
         ]);
@@ -69,6 +70,7 @@ class EnquirySubmissionController extends Controller
             'current_class' => $values['current_class'] ?? null,
             'learning_mode' => $values['learning_mode'] ?? null,
             'enquiry_type' => $values['enquiry_type'] ?? null,
+            'transaction_id' => $values['transaction_id'] ?? null,
             'message' => $values['message'] ?? null,
             'source_page' => $sourcePage,
             'source_form' => $sourceForm,

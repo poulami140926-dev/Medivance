@@ -16,6 +16,7 @@ class Enquiry extends Model
         'current_class',
         'learning_mode',
         'enquiry_type',
+        'transaction_id',
         'message',
         'source_page',
         'source_form',

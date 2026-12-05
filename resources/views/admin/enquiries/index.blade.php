@@ -101,6 +101,10 @@
             <dt class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Enquiry type</dt>
             <dd class="mt-1 text-slate-700">{{ $enquiry->enquiry_type ?: 'Not specified' }}</dd>
           </div>
+          <div>
+            <dt class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Transaction ID</dt>
+            <dd class="mt-1 break-all text-slate-700">{{ $enquiry->transaction_id ?: 'Not provided' }}</dd>
+          </div>
         </dl>
 
         @if ($enquiry->message)
