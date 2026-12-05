@@ -1,14 +1,12 @@
 ﻿@extends('layouts.app')
-
 @section('title', 'Scholarship | Medivance Education')
-
 @section('content')
+
 <div class="mstar-page">
 
        <section class="contact-banner">
             <img src="{{ asset('img/schl.png') }}" alt="Contact Medivance Education">
         </section>
-
 
         <!-- QUICK DETAILS -->
         <div class="quick-details">

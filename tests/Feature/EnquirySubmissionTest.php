@@ -22,7 +22,7 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('img/medivance-qr.jpeg')
             ->assertSee('name="home[transaction_id]"', false)
             ->assertSee('+91 62901 97875')
-            ->assertSee('6290 197 875')
+            ->assertDontSee('6290 197 875')
             ->assertSee('8697573049')
             ->assertSee('wa.me/918697573049');
 
@@ -38,7 +38,7 @@ class EnquirySubmissionTest extends TestCase
             ->assertOk()
             ->assertSee('wa.me/918697573049')
             ->assertSee('+91 62901 97875')
-            ->assertSee('6290 197 875')
+            ->assertDontSee('6290 197 875')
             ->assertSee('8697573049');
     }
 
