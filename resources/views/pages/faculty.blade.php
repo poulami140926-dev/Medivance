@@ -29,7 +29,7 @@
 
                         <div class="faculty-image">
                             <div class="faculty-placeholder">
-                                <i class="fa-solid fa-user-graduate"></i>
+                                <i class="bi bi-person-badge"></i>
                             </div>
                             <span class="faculty-subject chemistry">
                                 CHEMISTRY
@@ -44,12 +44,12 @@
                             <h4>Rohit Kumar Yadav</h4>
 
                             <div class="faculty-qualification">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                                MBBS â€“ 1st Year
+                                <i class="bi bi-mortarboard"></i>
+                                MBBS – 1st Year
                             </div>
 
                             <div class="faculty-college">
-                                <i class="fa-solid fa-building-columns"></i>
+                                <i class="bi bi-bank"></i>
                                 PCSGMCH
                             </div>
 
@@ -69,7 +69,7 @@
 
                         <div class="faculty-image">
                             <div class="faculty-placeholder">
-                                <i class="fa-solid fa-user-graduate"></i>
+                                <i class="bi bi-person-badge"></i>
                             </div>
                             <span class="faculty-subject physics">
                                 PHYSICS
@@ -84,8 +84,8 @@
                             <h4>Paromita Karan</h4>
 
                             <div class="faculty-qualification">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                                MBBS â€“ 1st Year
+                                <i class="bi bi-mortarboard"></i>
+                                MBBS – 1st Year
                             </div>
 
                             <p>

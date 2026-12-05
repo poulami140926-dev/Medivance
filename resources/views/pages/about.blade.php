@@ -17,23 +17,23 @@
             <div class="mv-tags">
 
               <span>
-                <i class="fa-solid fa-graduation-cap"></i>
-                100% EX-KOTA FACULTY
+                <i class="bi bi-mortarboard"></i>
+                100% KOTA FACULTY
               </span>
             </div>
 
             <h1>
               Built on the Academic
               Experience of
-              <span>Ex-Kota Faculty.</span>
+              <span>Kota Faculty.</span>
             </h1>
 
             <div class="mv-yellow-line"></div>
 
             <p>
               At Medivance, we bring Kota's proven teaching
-              culture to Arambagh â€” so students can prepare for
-              NEET, JEE and beyond under experienced Ex-Kota
+              culture to Arambagh — so students can prepare for
+              NEET, JEE and beyond under experienced Kota
               faculty, with the same academic edge, closer to home.
             </p>
 
@@ -46,16 +46,16 @@
 
           <div class="mv-feature-card">
             <div class="mv-feature-icon">
-              <i class="fa-solid fa-graduation-cap"></i>
+              <i class="bi bi-mortarboard"></i>
             </div>
-            <h3>100% Ex-Kota Faculty</h3>
+            <h3>100% Kota Faculty</h3>
             <p>Teachers with previous Kota teaching experience</p>
             <span></span>
           </div>
 
           <div class="mv-feature-card">
             <div class="mv-feature-icon">
-              <i class="fa-solid fa-book-open"></i>
+              <i class="bi bi-book"></i>
             </div>
             <h3>Kota-Style Conceptual</h3>
             <p>Strong fundamentals for serious competitive preparation</p>
@@ -64,7 +64,7 @@
 
           <div class="mv-feature-card">
             <div class="mv-feature-icon">
-              <i class="fa-solid fa-bullseye"></i>
+              <i class="bi bi-bullseye"></i>
             </div>
             <h3>NEET & JEE Focused Discipline</h3>
             <p>Structured preparation, tests and performance tracking</p>
@@ -73,7 +73,7 @@
 
           <div class="mv-feature-card">
             <div class="mv-feature-icon">
-              <i class="fa-solid fa-house"></i>
+              <i class="bi bi-house"></i>
             </div>
             <h3>Arambagh's Home Advantage</h3>
             <p>Serious preparation without sending students away from home</p>
@@ -85,7 +85,7 @@
         <!-- CTA -->
         <div class="mv-hero-cta">
           <div class="mv-trophy">
-            <i class="fa-solid fa-trophy"></i>
+            <i class="bi bi-trophy"></i>
           </div>
 
           <div class="mv-cta-title">
@@ -97,7 +97,7 @@
 
           <a href="{{ route('contact') }}">
             ENQUIRE FOR ADMISSION
-            <i class="fa-solid fa-arrow-right"></i>
+            <i class="bi bi-arrow-right"></i>
           </a>
         </div>
 
@@ -139,8 +139,8 @@
 
 
               <p>
-                Here, Ex-Kota teaching experience meets local
-                accessibility â€” combining concept-based teaching,
+                Here, Kota teaching experience meets local
+                accessibility — combining concept-based teaching,
                 disciplined practice, regular tests, mentorship and
                 the comfort of learning closer to home.
               </p>
@@ -159,7 +159,7 @@
               <div class="mv-about-caption">
 
                 <div class="mv-caption-icon">
-                  <i class="fa-solid fa-trophy"></i>
+                  <i class="bi bi-trophy"></i>
                 </div>
 
                 <div class="mv-caption-text">
@@ -205,7 +205,7 @@
           <div class="why-feature">
             <div class="why-number">01</div>
             <div class="why-icon">
-              <i class="fa-solid fa-chalkboard-user"></i>
+              <i class="bi bi-person-video3"></i>
             </div>
             <div class="why-content">
               <h5>Experienced Faculty</h5>
@@ -221,7 +221,7 @@
           <div class="why-feature">
             <div class="why-number">02</div>
             <div class="why-icon">
-              <i class="fa-solid fa-users"></i>
+              <i class="bi bi-people"></i>
             </div>
             <div class="why-content">
               <h5>Smaller Batches</h5>
@@ -235,7 +235,7 @@
           <div class="why-feature">
             <div class="why-number">03</div>
             <div class="why-icon">
-              <i class="fa-solid fa-wallet"></i>
+              <i class="bi bi-wallet2"></i>
             </div>
             <div class="why-content">
               <h5>Affordable Preparation</h5>
@@ -249,7 +249,7 @@
           <div class="why-feature">
             <div class="why-number">04</div>
             <div class="why-icon">
-              <i class="fa-solid fa-language"></i>
+              <i class="bi bi-translate"></i>
             </div>
             <div class="why-content">
               <h5>English & Bengali Support</h5>
@@ -263,7 +263,7 @@
           <div class="why-feature">
             <div class="why-number">05</div>
             <div class="why-icon">
-              <i class="fa-solid fa-laptop-file"></i>
+              <i class="bi bi-laptop-file"></i>
             </div>
             <div class="why-content">
               <h5>Smart Classrooms</h5>
@@ -277,7 +277,7 @@
           <div class="why-feature">
             <div class="why-number">06</div>
             <div class="why-icon">
-              <i class="fa-solid fa-chart-simple"></i>
+              <i class="bi bi-bar-chart"></i>
             </div>
             <div class="why-content">
               <h5>Tests & Parent Counselling</h5>
@@ -314,7 +314,7 @@
             </p>
 
             <div class="mode-item">
-              <i class="fa-solid fa-building"></i>
+              <i class="bi bi-building"></i>
               <div>
                 <h6>Classroom Learning</h6>
                 <p>
@@ -325,7 +325,7 @@
             </div>
 
             <div class="mode-item">
-              <i class="fa-solid fa-laptop"></i>
+              <i class="bi bi-laptop"></i>
               <div>
                 <h6>Online Learning</h6>
                 <p>Online academic support for flexible learning access.</p>
@@ -333,7 +333,7 @@
             </div>
 
             <div class="mode-item">
-              <i class="fa-solid fa-clipboard-check"></i>
+              <i class="bi bi-clipboard-check"></i>
               <div>
                 <h6>CBT / OMR Test Series</h6>
                 <p>Practice tests with performance analysis and review.</p>
@@ -354,7 +354,7 @@
               <div>
                 <a href="{{ route('contact') }}" class="btn scholarship-btn">
                   Enquire About Scholarship
-                  <i class="fa-solid fa-arrow-right ms-2"></i>
+                  <i class="bi bi-arrow-right ms-2"></i>
                 </a>
               </div>
             </div>

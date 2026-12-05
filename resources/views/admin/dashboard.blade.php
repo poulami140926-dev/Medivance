@@ -59,7 +59,7 @@
       <div class="metric">
         <div class="flex items-center justify-between">
           <p class="text-xs font-medium text-slate-500">Scholarship Applications</p>
-          <span class="rounded-lg bg-emerald-50 p-2 text-emerald-700">★</span>
+          <span class="rounded-lg bg-emerald-50 p-2 text-emerald-700"><i class="bi bi-star-fill"></i></span>
         </div>
         <h3 class="mt-4 text-3xl font-bold text-navy">392</h3>
         <p class="mt-2 text-[11px] text-emerald-600">↑ 18.4% <span class="text-slate-400">this month</span></p>

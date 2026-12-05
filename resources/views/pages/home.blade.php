@@ -47,52 +47,52 @@
             <div class="col-6 col-lg-3">
                 <a href="{{ route('courses') }}" class="quick-item">
                     <div class="quick-icon">
-                        <i class="fa-solid fa-heart-pulse"></i>
+                        <i class="bi bi-heart-pulse"></i>
                     </div>
                     <div class="quick-text">
                         <strong>NEET</strong>
                         <small>Medical Entrance</small>
                     </div>
-                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                    <i class="bi bi-arrow-right quick-arrow"></i>
                 </a>
             </div>
 
             <div class="col-6 col-lg-3">
                 <a href="{{ route('courses') }}" class="quick-item">
                     <div class="quick-icon">
-                        <i class="fa-solid fa-microchip"></i>
+                        <i class="bi bi-cpu"></i>
                     </div>
                     <div class="quick-text">
                         <strong>JEE</strong>
                         <small>Engineering Entrance</small>
                     </div>
-                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                    <i class="bi bi-arrow-right quick-arrow"></i>
                 </a>
             </div>
 
             <div class="col-6 col-lg-3">
                 <a href="{{ route('courses') }}" class="quick-item">
                     <div class="quick-icon">
-                        <i class="fa-solid fa-book-open"></i>
+                        <i class="bi bi-book"></i>
                     </div>
                     <div class="quick-text">
                         <strong>FOUNDATION</strong>
-                        <small>Classes 8â€“10</small>
+                        <small>Classes 8–10</small>
                     </div>
-                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                    <i class="bi bi-arrow-right quick-arrow"></i>
                 </a>
             </div>
 
             <div class="col-6 col-lg-3">
                 <a href="{{ route('courses') }}" class="quick-item">
                     <div class="quick-icon">
-                        <i class="fa-solid fa-trophy"></i>
+                        <i class="bi bi-trophy"></i>
                     </div>
                     <div class="quick-text">
                         <strong>JEE ADVANCED</strong>
                         <small>Advanced Problem Solving</small>
                     </div>
-                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                    <i class="bi bi-arrow-right quick-arrow"></i>
                 </a>
             </div>
 
@@ -186,7 +186,7 @@
          <div class="course-fee-card offline-card">
             <div class="course-card-top">
               <div class="course-card-icon">
-                <i class="fa-solid fa-microscope"></i>
+                <i class="bi bi-clipboard2-pulse"></i>
               </div>
               <div>
                 <span class="course-level">CLASS XI</span>
@@ -196,12 +196,12 @@
             <p>
               Two-year classroom programme for medical entrance preparation.
             </p>
-            <div class="course-price">â‚¹30,000 <small>/ Year</small></div>
+            <div class="course-price"><i class="bi bi-currency-rupee"></i>30,000 <small>/ Year</small></div>
             <div class="course-duration">
-              <i class="fa-regular fa-clock"></i> 2 Years
+              <i class="bi bi-clock"></i> 2 Years
             </div>
             <a href="{{ route('contact') }}" class="course-enquire-btn">
-              Enquire Now <i class="fa-solid fa-arrow-right"></i>
+              Enquire Now <i class="bi bi-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -211,7 +211,7 @@
          <div class="course-fee-card offline-card featured-course">
             <div class="course-card-top">
               <div class="course-card-icon yellow-icon">
-                <i class="fa-solid fa-dna"></i>
+                <i class="bi bi-diagram-3"></i>
               </div>
               <div>
                 <span class="course-level">CLASS XII</span>
@@ -219,12 +219,12 @@
               </div>
             </div>
             <p>Focused one-year classroom preparation for NEET examination.</p>
-            <div class="course-price">â‚¹35,000 <small>/ Annual</small></div>
+            <div class="course-price"><i class="bi bi-currency-rupee"></i>35,000 <small>/ Annual</small></div>
             <div class="course-duration">
-              <i class="fa-regular fa-clock"></i> 1 Year
+              <i class="bi bi-clock"></i> 1 Year
             </div>
             <a href="{{ route('contact') }}" class="course-enquire-btn">
-              Enquire Now <i class="fa-solid fa-arrow-right"></i>
+              Enquire Now <i class="bi bi-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -234,7 +234,7 @@
            <div class="course-fee-card offline-card">
             <div class="course-card-top">
               <div class="course-card-icon">
-                <i class="fa-solid fa-atom"></i>
+                <i class="bi bi-atom"></i>
               </div>
               <div>
                 <span class="course-level">CLASS XI</span>
@@ -244,12 +244,12 @@
             <p>
               Two-year classroom programme for engineering entrance preparation.
             </p>
-            <div class="course-price">â‚¹30,000 <small>/ Year</small></div>
+            <div class="course-price"><i class="bi bi-currency-rupee"></i>30,000 <small>/ Year</small></div>
             <div class="course-duration">
-              <i class="fa-regular fa-clock"></i> 2 Years
+              <i class="bi bi-clock"></i> 2 Years
             </div>
             <a href="{{ route('contact') }}" class="course-enquire-btn">
-              Enquire Now <i class="fa-solid fa-arrow-right"></i>
+              Enquire Now <i class="bi bi-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -303,14 +303,14 @@
 
               <div class="roadmap-content">
                 <div class="roadmap-icon">
-                  <i class="fa-solid fa-stethoscope"></i>
+                  <i class="bi bi-heart-pulse"></i>
                 </div>
 
                 <small>MEDICAL ENTRANCE</small>
                 <h4>NEET-UG</h4>
 
                 <p>
-                  Classes XIâ€“XII & Repeaters. NCERT learning, Biology
+                  Classes XI–XII & Repeaters. NCERT learning, Biology
                   mastery, mock tests and mentorship.
                 </p>
               </div>
@@ -324,7 +324,7 @@
 
               <div class="roadmap-content">
                 <div class="roadmap-icon">
-                  <i class="fa-solid fa-atom"></i>
+                  <i class="bi bi-atom"></i>
                 </div>
 
                 <small>ENGINEERING ENTRANCE</small>
@@ -345,14 +345,14 @@
 
               <div class="roadmap-content">
                 <div class="roadmap-icon">
-                  <i class="fa-solid fa-flask"></i>
+                  <i class="bi bi-droplet"></i>
                 </div>
 
                 <small>EARLY LEARNING</small>
                 <h4>Foundation</h4>
 
                 <p>
-                  Classes VIIâ€“X. Science, Mathematics, Olympiads and
+                  Classes VII–X. Science, Mathematics, Olympiads and
                   competitive learning foundations.
                 </p>
               </div>
@@ -366,14 +366,14 @@
 
               <div class="roadmap-content">
                 <div class="roadmap-icon">
-                  <i class="fa-solid fa-school"></i>
+                  <i class="bi bi-buildings"></i>
                 </div>
 
                 <small>BOARD PREPARATION</small>
                 <h4>CBSE & Boards</h4>
 
                 <p>
-                  Classes IXâ€“XII. Revision, concept strengthening, mock
+                  Classes IX–XII. Revision, concept strengthening, mock
                   examinations and board preparation.
                 </p>
               </div>
@@ -387,7 +387,7 @@
 
               <div class="roadmap-content">
                 <div class="roadmap-icon">
-                  <i class="fa-solid fa-desktop"></i>
+                  <i class="bi bi-display"></i>
                 </div>
 
                 <small>FLEXIBLE LEARNING</small>
@@ -408,14 +408,14 @@
 
               <div class="roadmap-content">
                 <div class="roadmap-icon">
-                  <i class="fa-solid fa-medal"></i>
+                  <i class="bi bi-award"></i>
                 </div>
 
                 <small>COMPETITIVE SKILLS</small>
                 <h4>Olympiad</h4>
 
                 <p>
-                  Classes VIIâ€“X. Olympiad-focused learning, academic
+                  Classes VII–X. Olympiad-focused learning, academic
                   enrichment and analytical thinking.
                 </p>
               </div>
@@ -431,7 +431,7 @@
       <!-- Section Heading -->
       <div class="academic-heading">
         <span class="academic-tag">
-          <i class="fa-solid fa-graduation-cap"></i>
+          <i class="bi bi-mortarboard"></i>
           COURSE STRUCTURE
         </span>
 
@@ -449,7 +449,7 @@
 
           <div class="student-bottom-text">
             <div class="student-cap-icon">
-              <i class="fa-solid fa-graduation-cap"></i>
+              <i class="bi bi-mortarboard"></i>
             </div>
 
             <div>
@@ -464,17 +464,17 @@
           <!-- Table Header -->
           <div class="academic-table-header">
             <div class="header-programme">
-              <i class="fa-solid fa-book-open"></i>
+              <i class="bi bi-book"></i>
               Programme
             </div>
 
             <div class="header-target">
-              <i class="fa-solid fa-users"></i>
+              <i class="bi bi-people"></i>
               Target Students
             </div>
 
             <div class="header-duration">
-              <i class="fa-solid fa-calendar-days"></i>
+              <i class="bi bi-calendar3"></i>
               Duration
             </div>
           </div>
@@ -483,7 +483,7 @@
           <div class="academic-group neet-group">
             <div class="group-label">
               <div class="group-icon">
-                <i class="fa-solid fa-stethoscope"></i>
+                <i class="bi bi-heart-pulse"></i>
               </div>
 
               <strong>NEET</strong>
@@ -515,7 +515,7 @@
           <div class="academic-group jee-group">
             <div class="group-label">
               <div class="group-icon">
-                <i class="fa-solid fa-atom"></i>
+                <i class="bi bi-atom"></i>
               </div>
 
               <strong>JEE</strong>
@@ -548,7 +548,7 @@
             <div class="group-label">
 
               <div class="group-icon">
-                <i class="fa-solid fa-atom"></i>
+                <i class="bi bi-atom"></i>
               </div>
 
               <strong>School</strong>
@@ -558,19 +558,19 @@
             <div class="group-courses">
               <div class="academic-row">
                 <div class="programme-name">Foundation</div>
-                <div class="programme-target">Classes VIIâ€“X</div>
+                <div class="programme-target">Classes VII–X</div>
                 <div class="programme-duration">2 Years</div>
               </div>
 
               <div class="academic-row">
                 <div class="programme-name">Board Excellence</div>
-                <div class="programme-target">Classes IXâ€“XII</div>
+                <div class="programme-target">Classes IX–XII</div>
                 <div class="programme-duration">Annual</div>
               </div>
 
               <div class="academic-row">
                 <div class="programme-name">Olympiad Excellence</div>
-                <div class="programme-target">Classes VIIâ€“X</div>
+                <div class="programme-target">Classes VII–X</div>
                 <div class="programme-duration">Annual</div>
               </div>
             </div>
@@ -667,7 +667,7 @@
             </div>
             <div class="faculty-info">
               <h5>Rohit Kumar Yadav</h5>
-              <p>MBBS â€“ 1st Year</p>
+              <p>MBBS – 1st Year</p>
               <p>College: PCSGMCH</p>
             </div>
           </div>
@@ -747,7 +747,7 @@
         <div class="testimonial-slider" id="testimonialSlider">
           <div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
               <p>
                 "The structured approach to learning helped me understand
                 concepts and stay consistent with my preparation."
@@ -766,7 +766,7 @@
 
           <div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
               <p>
                 "Regular practice and academic guidance helped me improve my
                 confidence in problem solving."
@@ -785,7 +785,7 @@
 
           <div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
               <p>
                 "The learning environment encouraged me to become more
                 organised and focused on my studies."
@@ -804,7 +804,7 @@
 
           <div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
               <p>
                 "The learning environment encouraged me to become more
                 organised and focused on my studies."
@@ -823,7 +823,7 @@
 
           <div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
               <p>
                 "The learning environment encouraged me to become more
                 organised and focused on my studies."
@@ -842,7 +842,7 @@
 
           <div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
               <p>
                 "The learning environment encouraged me to become more
                 organised and focused on my studies."

@@ -17,7 +17,7 @@
 
                     <div class="col-6 col-lg-3">
                         <div class="quick-card">
-                            <i class="fa-solid fa-calendar-days"></i>
+                            <i class="bi bi-calendar3"></i>
                             <h5>15 Dec 2026</h5>
                             <p>Exam Starts</p>
                         </div>
@@ -25,7 +25,7 @@
 
                     <div class="col-6 col-lg-3">
                         <div class="quick-card">
-                            <i class="fa-solid fa-laptop"></i>
+                            <i class="bi bi-laptop"></i>
                             <h5>Online & Offline</h5>
                             <p>Examination Mode</p>
                         </div>
@@ -33,15 +33,15 @@
 
                     <div class="col-6 col-lg-3">
                         <div class="quick-card">
-                            <i class="fa-solid fa-indian-rupee-sign"></i>
-                            <h5>â‚¹50 Only</h5>
+                            <i class="bi bi-currency-rupee"></i>
+                            <h5><i class="bi bi-currency-rupee"></i>50 Only</h5>
                             <p>Registration Fee</p>
                         </div>
                     </div>
 
                     <div class="col-6 col-lg-3">
                         <div class="quick-card">
-                            <i class="fa-solid fa-award"></i>
+                            <i class="bi bi-award"></i>
                             <h5>Up to 100%</h5>
                             <p>Scholarship Opportunity</p>
                         </div>
@@ -69,18 +69,18 @@
                     <div class="col-lg-7">
                         <div class="details-card">
                             <div class="details-heading">
-                                <i class="fa-solid fa-calendar-check"></i>
+                                <i class="bi bi-calendar-check"></i>
                                 Examination Details
                             </div>
 
                             <div class="detail-row">
                                 <span>Examination Dates</span>
-                                <strong>15 December 2026 â€“ 15 January 2027</strong>
+                                <strong>15 December 2026 – 15 January 2027</strong>
                             </div>
 
                             <div class="detail-row">
                                 <span>Timing</span>
-                                <strong>11:00 AM â€“ 8:00 PM</strong>
+                                <strong>11:00 AM – 8:00 PM</strong>
                             </div>
 
                             <div class="detail-row">
@@ -95,7 +95,7 @@
 
                             <div class="detail-row">
                                 <span>Registration Fee</span>
-                                <strong class="fee">â‚¹50</strong>
+                                <strong class="fee"><i class="bi bi-currency-rupee"></i>50</strong>
                             </div>
 
                             <div class="detail-row">
@@ -108,7 +108,7 @@
                     <div class="col-lg-5">
                         <div class="scholarship-box">
                             <div class="trophy">
-                                <i class="fa-solid fa-trophy"></i>
+                                <i class="bi bi-trophy"></i>
                             </div>
 
                             <div class="percentage">100%</div>
@@ -226,18 +226,18 @@
                             </tr>
 
                             <tr>
-                                <td>Classes VIIIâ€“XII & Droppers</td>
-                                <td>20â€“50 Questions (depending on category)</td>
+                                <td>Classes VIII–XII & Droppers</td>
+                                <td>20–50 Questions (depending on category)</td>
                             </tr>
 
                             <tr>
                                 <td>Marking Scheme</td>
-                                <td>+4 for correct answers | âˆ’1 for incorrect answers</td>
+                                <td>+4 for correct answers | −1 for incorrect answers</td>
                             </tr>
 
                             <tr>
                                 <td>Results</td>
-                                <td>Expected within 1â€“6 days after examination</td>
+                                <td>Expected within 1–6 days after examination</td>
                             </tr>
                         </tbody>
                     </table>
@@ -259,28 +259,28 @@
                     <div class="col-lg-6">
                         <div class="why-participate">
                             <h3>
-                                <i class="fa-solid fa-bullseye me-2"></i>
+                                <i class="bi bi-bullseye me-2"></i>
                                 WHY PARTICIPATE?
                             </h3>
 
                             <ul class="why-list">
                                 <li>
-                                    <i class="fa-solid fa-circle-check"></i>
+                                    <i class="bi bi-check-circle"></i>
                                     Discover your academic potential.
                                 </li>
 
                                 <li>
-                                    <i class="fa-solid fa-circle-check"></i>
+                                    <i class="bi bi-check-circle"></i>
                                     Evaluate your competitive examination readiness.
                                 </li>
 
                                 <li>
-                                    <i class="fa-solid fa-circle-check"></i>
+                                    <i class="bi bi-check-circle"></i>
                                     Earn scholarships based on merit.
                                 </li>
 
                                 <li>
-                                    <i class="fa-solid fa-circle-check"></i>
+                                    <i class="bi bi-check-circle"></i>
                                     Take your first step towards NEET success.
                                 </li>
                             </ul>
@@ -290,7 +290,7 @@
                     <div class="col-lg-6">
                         <div class="details-card h-100">
                             <div class="details-heading">
-                                <i class="fa-solid fa-graduation-cap"></i>
+                                <i class="bi bi-mortarboard"></i>
                                 Who Can Participate?
                             </div>
 
@@ -346,13 +346,13 @@
 
                 <div class="registration-fee">
                     <small>REGISTRATION FEE</small>
-                    <strong>â‚¹50</strong>
+                    <strong><i class="bi bi-currency-rupee"></i>50</strong>
                 </div>
 
                 <div>
                     <a href="https://wa.me/916290197875?text=Hello%20Medivance%2C%20I%20want%20to%20register%20for%20M-STAR%20Scholarship%20Test%202026."
                         target="_blank" class="registration-button">
-                        <i class="fa-brands fa-whatsapp me-2"></i>
+                        <i class="bi bi-whatsapp me-2"></i>
                         REGISTER / ENQUIRE NOW
                     </a>
                 </div>
@@ -365,7 +365,7 @@
                 </div>
 
                 <div class="mt-4">
-                    <i class="fa-solid fa-location-dot me-2" style="color:#ffc928;"></i>
+                    <i class="bi bi-geo-alt me-2" style="color:#ffc928;"></i>
                     Link Road, Arambagh, Hooghly, West Bengal
                 </div>
 
@@ -374,7 +374,7 @@
 
 
         <div class="mstar-bottom">
-            MEDIVANCE EDUCATION â€“ WHERE DREAMS MEET OPPORTUNITY.
+            MEDIVANCE EDUCATION – WHERE DREAMS MEET OPPORTUNITY.
         </div>
 
     </div>

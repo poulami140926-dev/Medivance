@@ -27,7 +27,7 @@
 
                     <div class="testimonial-slide">
                         <div class="testimonial-card">
-                            <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p>
                                 "The structured approach to learning helped me
                                 understand concepts and stay consistent with my preparation."
@@ -46,7 +46,7 @@
 
                     <div class="testimonial-slide">
                         <div class="testimonial-card">
-                            <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p>
                                 "Regular practice and academic guidance helped
                                 me improve my confidence in problem solving."
@@ -65,7 +65,7 @@
 
                     <div class="testimonial-slide">
                         <div class="testimonial-card">
-                            <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p>
                                 "The learning environment encouraged me to
                                 become more organised and focused on my studies."
@@ -84,7 +84,7 @@
 
                     <div class="testimonial-slide">
                         <div class="testimonial-card">
-                            <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p>
                                 "The learning environment encouraged me to
                                 become more organised and focused on my studies."
@@ -103,7 +103,7 @@
 
                     <div class="testimonial-slide">
                         <div class="testimonial-card">
-                            <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p>
                                 "The learning environment encouraged me to
                                 become more organised and focused on my studies."
@@ -122,7 +122,7 @@
 
                     <div class="testimonial-slide">
                         <div class="testimonial-card">
-                            <div class="testimonial-stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                             <p>
                                 "The learning environment encouraged me to
                                 become more organised and focused on my studies."

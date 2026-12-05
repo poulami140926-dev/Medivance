@@ -37,7 +37,7 @@
 
                             <div class="contact-info-item">
                                 <div class="contact-icon">
-                                    <i class="fa-solid fa-location-dot"></i>
+                                    <i class="bi bi-geo-alt"></i>
                                 </div>
                                 <div>
                                     <h5>Our Address</h5>
@@ -50,7 +50,7 @@
 
                             <div class="contact-info-item">
                                 <div class="contact-icon">
-                                    <i class="fa-solid fa-phone"></i>
+                                    <i class="bi bi-telephone"></i>
                                 </div>
                                 <div>
                                     <h5>Call For Admission</h5>
@@ -64,7 +64,7 @@
 
                             <div class="contact-info-item">
                                 <div class="contact-icon">
-                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <i class="bi bi-whatsapp"></i>
                                 </div>
                                 <div>
                                     <h5>WhatsApp Enquiry</h5>
@@ -78,7 +78,7 @@
 
                             <div class="contact-info-item">
                                 <div class="contact-icon">
-                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <i class="bi bi-mortarboard"></i>
                                 </div>
                                 <div>
                                     <h5>Academic Enquiry</h5>
@@ -94,16 +94,16 @@
 
                                 <div class="social-icons">
                                     <a href="#" aria-label="Facebook">
-                                        <i class="fa-brands fa-facebook-f"></i>
+                                        <i class="bi bi-facebook"></i>
                                     </a>
                                     <a href="#" aria-label="Instagram">
-                                        <i class="fa-brands fa-instagram"></i>
+                                        <i class="bi bi-instagram"></i>
                                     </a>
                                     <a href="https://wa.me/916290197875" target="_blank" aria-label="WhatsApp">
-                                        <i class="fa-brands fa-whatsapp"></i>
+                                        <i class="bi bi-whatsapp"></i>
                                     </a>
                                     <a href="#" aria-label="YouTube">
-                                        <i class="fa-brands fa-youtube"></i>
+                                        <i class="bi bi-youtube"></i>
                                     </a>
                                 </div>
                             </div>
@@ -217,7 +217,7 @@
                                     <div class="col-12">
                                         <button type="submit" class="contact-submit-btn">
                                             Submit Enquiry
-                                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                                            <i class="bi bi-arrow-right ms-2"></i>
                                         </button>
                                     </div>
 
@@ -266,7 +266,7 @@
                 </p>
 
                 <a href="tel:+916290197875" class="contact-call-btn">
-                    <i class="fa-solid fa-phone me-2"></i>
+                    <i class="bi bi-telephone me-2"></i>
                     Call +91 62901 97875
                 </a>
             </div>
