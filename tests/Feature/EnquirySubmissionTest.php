@@ -22,6 +22,13 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('img/medivance-qr.jpeg')
             ->assertSee('name="home[transaction_id]"', false)
             ->assertSee('info@medivanceedu.in')
+            ->assertSee('Terms and Conditions (PDF)')
+            ->assertSee('Medivance_Education_t&amp;c_2027-28.pdf', false)
+            ->assertSee('data-terms-consent', false)
+            ->assertSee('data-terms-checkbox', false)
+            ->assertSee('id="terms-home-bottom"', false)
+            ->assertSee('id="terms-popup"', false)
+            ->assertDontSee('name="terms_accepted"', false)
             ->assertSee('+91 62901 97875')
             ->assertDontSee('6290 197 875')
             ->assertSee('8697573049')
@@ -33,6 +40,9 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('name="contact[website]"', false)
             ->assertSee('img/medivance-qr.jpeg')
             ->assertSee('name="contact[transaction_id]"', false)
+            ->assertSee('data-terms-consent', false)
+            ->assertSee('data-terms-checkbox', false)
+            ->assertSee('id="terms-contact"', false)
             ->assertSee('wa.me/918697573049');
 
         $this->get(route('scholarship'))

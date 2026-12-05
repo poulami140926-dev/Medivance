@@ -10,7 +10,8 @@
       Get expert guidance for NEET & JEE preparation.
     </p>
 
-    <form id="popupEnquiryForm" method="POST" action="{{ route('enquiries.home-popup') }}">
+    <form id="popupEnquiryForm" method="POST" action="{{ route('enquiries.home-popup') }}"
+      data-terms-consent>
       @csrf
       @include('partials.enquiry-feedback', ['formKey' => 'popup'])
       @include('partials.enquiry-honeypot', ['formKey' => 'popup'])
@@ -48,6 +49,8 @@
             <option @selected(old('popup.course') === 'MEDI-RANKER JEE')>MEDI-RANKER JEE</option>
           </select>
         </div>
+
+        @include('partials.terms-consent', ['formKey' => 'popup'])
 
         <div class="col-12">
           <button type="submit" class="popup-submit">

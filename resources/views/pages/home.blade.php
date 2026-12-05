@@ -1046,7 +1046,8 @@
           <div class="enquiry-box">
             <h4>Admission Enquiry</h4>
 
-            <form id="homeBottomEnquiryForm" method="POST" action="{{ route('enquiries.home-bottom') }}">
+            <form id="homeBottomEnquiryForm" method="POST" action="{{ route('enquiries.home-bottom') }}"
+              data-terms-consent>
               @csrf
               @include('partials.enquiry-feedback', ['formKey' => 'home'])
               @include('partials.enquiry-honeypot', ['formKey' => 'home'])
@@ -1104,6 +1105,8 @@
                   <textarea name="home[message]" class="form-control" rows="3"
                     placeholder="Your Message">{{ old('home.message') }}</textarea>
                 </div>
+
+                @include('partials.terms-consent', ['formKey' => 'home-bottom'])
 
                 <div class="col-12">
                   <button class="enquiry-submit" type="submit">

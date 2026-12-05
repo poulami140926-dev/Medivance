@@ -26,6 +26,10 @@
         <p><a href="{{ route('courses') }}">Courses</a></p>
         <p><a href="{{ route('faculty') }}">Faculty</a></p>
         <p><a href="{{ route('reviews') }}">Reviews</a></p>
+        <p>
+          <a href="{{ asset('img/Medivance_Education_t&c_2027-28.pdf') }}"
+            target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
+        </p>
       </div>
 
       <div class="col-lg-3 col-md-6">

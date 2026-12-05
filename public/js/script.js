@@ -1,6 +1,30 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    document.querySelectorAll("form[data-terms-consent]")
+        .forEach(function (form) {
+            const checkbox = form.querySelector("[data-terms-checkbox]");
+            if (!checkbox) return;
+
+            const message = "Please accept the Terms and Conditions before submitting.";
+
+            checkbox.addEventListener("invalid", function () {
+                checkbox.setCustomValidity(message);
+            });
+
+            checkbox.addEventListener("change", function () {
+                checkbox.setCustomValidity("");
+            });
+
+            form.addEventListener("submit", function (event) {
+                if (!checkbox.checked) {
+                    event.preventDefault();
+                    checkbox.setCustomValidity(message);
+                    checkbox.reportValidity();
+                }
+            });
+        });
+
     /* =====================================
        COMMON TESTIMONIAL SLIDER FUNCTION
     ===================================== */

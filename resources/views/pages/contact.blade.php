@@ -126,7 +126,8 @@
                                 assist you with the right programme.
                             </p>
 
-                            <form id="contact-enquiry-form" method="POST" action="{{ route('enquiries.contact') }}">
+                            <form id="contact-enquiry-form" method="POST" action="{{ route('enquiries.contact') }}"
+                                data-terms-consent>
                                 @csrf
                                 @include('partials.enquiry-feedback', ['formKey' => 'contact'])
                                 @include('partials.enquiry-honeypot', ['formKey' => 'contact'])
@@ -227,6 +228,8 @@
                                         <textarea class="form-control" name="contact[message]" rows="4"
                                             placeholder="Write your message here...">{{ old('contact.message') }}</textarea>
                                     </div>
+
+                                    @include('partials.terms-consent', ['formKey' => 'contact'])
 
                                     <div class="col-12">
                                         <button type="submit" class="contact-submit-btn">
