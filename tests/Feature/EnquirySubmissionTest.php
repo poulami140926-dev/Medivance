@@ -18,7 +18,9 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('action="'.route('enquiries.home-popup').'"', false)
             ->assertSee('action="'.route('enquiries.home-bottom').'"', false)
             ->assertSee('name="popup[website]"', false)
-            ->assertSee('name="home[website]"', false);
+            ->assertSee('name="home[website]"', false)
+            ->assertSee('img/medivance-qr.jpeg')
+            ->assertSee('name="home[transaction_id]"', false);
 
         $this->get(route('contact'))
             ->assertOk()
@@ -61,6 +63,7 @@ class EnquirySubmissionTest extends TestCase
                 'phone' => '9876543211',
                 'course' => 'JEE',
                 'current_class' => 'Class 12',
+                'transaction_id' => 'TXN-HOME-2026-1234',
                 'message' => 'Please call in the evening.',
                 'website' => '',
             ],
@@ -85,6 +88,7 @@ class EnquirySubmissionTest extends TestCase
         $this->assertDatabaseHas('enquiries', [
             'name' => 'Ravi Student',
             'current_class' => 'Class 12',
+            'transaction_id' => 'TXN-HOME-2026-1234',
             'source_page' => 'Home',
             'source_form' => 'Bottom enquiry form',
         ]);

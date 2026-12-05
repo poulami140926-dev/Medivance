@@ -3063,25 +3063,32 @@ img {
 
 .contact-payment {
     margin: 30px 0 24px;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, .2);
+    padding: 22px;
+    border: 2px solid var(--yellow);
     border-radius: 12px;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: 0 0 0 4px rgba(255, 211, 77, .12);
     text-align: center;
 }
 
 .contact-payment h5 {
+    color: var(--yellow);
     font-size: 15px;
     font-weight: 800;
     margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
 }
 
 .contact-payment img {
     display: block;
     width: min(100%, 220px);
     margin: 0 auto;
-    padding: 8px;
+    padding: 10px;
+    border: 2px solid #fff;
     border-radius: 8px;
     background: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
 }
 
 .contact-payment p {
@@ -3089,6 +3096,42 @@ img {
     font-size: 12px;
     line-height: 1.6;
     margin: 12px 0 0;
+}
+
+.contact-payment p strong {
+    color: var(--yellow);
+}
+
+.transaction-id-field {
+    padding: 16px;
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    background: #fff9e6;
+    box-shadow: 0 5px 16px rgba(9, 43, 99, .08);
+}
+
+.transaction-id-field .form-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-weight: 900;
+}
+
+.transaction-id-field p {
+    margin: 0 0 10px;
+    color: #536176;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.transaction-id-field .form-control {
+    border: 2px solid #e6bd38;
+    background: #fff;
+}
+
+.transaction-id-field .form-control:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(18, 102, 197, .14);
 }
 
 .contact-social {
@@ -3174,6 +3217,16 @@ img {
 .contact-form-card .form-select:focus {
     border-color: var(--blue);
     box-shadow: 0 0 0 3px rgba(18, 102, 197, .10);
+}
+
+.contact-form-card .transaction-id-field .form-control {
+    border: 2px solid #e6bd38;
+    background: #fff;
+}
+
+.contact-form-card .transaction-id-field .form-control:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(18, 102, 197, .14);
 }
 
 .contact-submit-btn {

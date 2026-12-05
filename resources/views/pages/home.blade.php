@@ -1034,6 +1034,12 @@
           <p>
             <i class="bi bi-geo-alt-fill me-2"></i> Your Institute Address
           </p>
+
+          <div class="contact-payment">
+            <h5><i class="bi bi-qr-code-scan me-2"></i>Scan to Pay</h5>
+            <img src="{{ asset('img/medivance-qr.jpeg') }}" alt="Medivance payment QR code">
+            <p>After payment, enter your <strong>Transaction ID</strong> in the form.</p>
+          </div>
         </div>
 
         <div class="col-lg-6">
@@ -1082,6 +1088,16 @@
                     <option @selected(old('home.current_class') === 'Class 12')>Class 12</option>
                     <option @selected(old('home.current_class') === 'Dropper')>Dropper</option>
                   </select>
+                </div>
+
+                <div class="col-12 transaction-id-field">
+                  <label class="form-label" for="home-transaction-id">
+                    <i class="bi bi-receipt me-1"></i>Transaction ID (if paid)
+                  </label>
+                  <p>Paid already? Add your transaction/reference ID here.</p>
+                  <input id="home-transaction-id" type="text" name="home[transaction_id]"
+                    value="{{ old('home.transaction_id') }}" class="form-control"
+                    placeholder="Enter your payment transaction ID" />
                 </div>
 
                 <div class="col-12">

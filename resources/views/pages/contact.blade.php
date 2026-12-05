@@ -90,9 +90,9 @@
                             </div>
 
                             <div class="contact-payment">
-                                <h5>Scan to Pay</h5>
+                                <h5><i class="bi bi-qr-code-scan me-2"></i>Scan to Pay</h5>
                                 <img src="{{ asset('img/medivance-qr.jpeg') }}" alt="Medivance payment QR code">
-                                <p>Enter your transaction ID in the enquiry form after payment.</p>
+                                <p>After payment, enter your <strong>Transaction ID</strong> in the form.</p>
                             </div>
 
                             <div class="contact-social">
@@ -214,8 +214,11 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-12">
-                                        <label class="form-label" for="contact-transaction-id">Transaction ID (if paid)</label>
+                                    <div class="col-12 transaction-id-field">
+                                        <label class="form-label" for="contact-transaction-id">
+                                            <i class="bi bi-receipt me-1"></i>Transaction ID (if paid)
+                                        </label>
+                                        <p>Paid already? Add your transaction/reference ID here.</p>
                                         <input id="contact-transaction-id" type="text" class="form-control"
                                             name="contact[transaction_id]" value="{{ old('contact.transaction_id') }}"
                                             placeholder="Enter your payment transaction ID">
