@@ -27,7 +27,7 @@
   @include('partials.footer')
 
   <!-- FLOATING ACTIONS -->
-  <a href="https://wa.me/919876543210" class="floating-whatsapp" target="_blank" aria-label="WhatsApp">
+  <a href="https://wa.me/918697573049" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
     <i class="bi bi-whatsapp"></i>
   </a>
 

@@ -55,9 +55,7 @@
                                 <div>
                                     <h5>Call For Admission</h5>
                                     <p>
-                                        <a href="tel:+916290197875">
-                                            +91 62901 97875
-                                        </a>
+                                        @include('partials.phone-numbers')
                                     </p>
                                 </div>
                             </div>
@@ -69,8 +67,8 @@
                                 <div>
                                     <h5>WhatsApp Enquiry</h5>
                                     <p>
-                                        <a href="https://wa.me/916290197875" target="_blank">
-                                            Chat With Our Team
+                                        <a href="https://wa.me/918697573049" target="_blank" rel="noopener noreferrer">
+                                            8697573049
                                         </a>
                                     </p>
                                 </div>
@@ -105,7 +103,7 @@
                                     <a href="#" aria-label="Instagram">
                                         <i class="bi bi-instagram"></i>
                                     </a>
-                                    <a href="https://wa.me/916290197875" target="_blank" aria-label="WhatsApp">
+                                    <a href="https://wa.me/918697573049" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                                         <i class="bi bi-whatsapp"></i>
                                     </a>
                                     <a href="#" aria-label="YouTube">
@@ -281,10 +279,10 @@
                     with Medivance Education.
                 </p>
 
-                <a href="tel:+916290197875" class="contact-call-btn">
+                <div class="contact-call-btn">
                     <i class="bi bi-telephone me-2"></i>
-                    Call +91 62901 97875
-                </a>
+                    <span>Call: </span>@include('partials.phone-numbers')
+                </div>
             </div>
         </section>
 

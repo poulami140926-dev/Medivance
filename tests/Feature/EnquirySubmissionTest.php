@@ -20,14 +20,26 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('name="popup[website]"', false)
             ->assertSee('name="home[website]"', false)
             ->assertSee('img/medivance-qr.jpeg')
-            ->assertSee('name="home[transaction_id]"', false);
+            ->assertSee('name="home[transaction_id]"', false)
+            ->assertSee('+91 62901 97875')
+            ->assertSee('6290 197 875')
+            ->assertSee('8697573049')
+            ->assertSee('wa.me/918697573049');
 
         $this->get(route('contact'))
             ->assertOk()
             ->assertSee('action="'.route('enquiries.contact').'"', false)
             ->assertSee('name="contact[website]"', false)
             ->assertSee('img/medivance-qr.jpeg')
-            ->assertSee('name="contact[transaction_id]"', false);
+            ->assertSee('name="contact[transaction_id]"', false)
+            ->assertSee('wa.me/918697573049');
+
+        $this->get(route('scholarship'))
+            ->assertOk()
+            ->assertSee('wa.me/918697573049')
+            ->assertSee('+91 62901 97875')
+            ->assertSee('6290 197 875')
+            ->assertSee('8697573049');
     }
 
     public function test_home_popup_submission_is_saved_with_its_source(): void

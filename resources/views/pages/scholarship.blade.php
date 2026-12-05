@@ -350,8 +350,8 @@
                 </div>
 
                 <div>
-                    <a href="https://wa.me/916290197875?text=Hello%20Medivance%2C%20I%20want%20to%20register%20for%20M-STAR%20Scholarship%20Test%202026."
-                        target="_blank" class="registration-button">
+                    <a href="https://wa.me/918697573049?text=Hello%20Medivance%2C%20I%20want%20to%20register%20for%20M-STAR%20Scholarship%20Test%202026."
+                        target="_blank" rel="noopener noreferrer" class="registration-button">
                         <i class="bi bi-whatsapp me-2"></i>
                         REGISTER / ENQUIRE NOW
                     </a>
@@ -359,9 +359,7 @@
 
                 <div class="mt-4">
                     <p class="mb-1">For Admission & Enquiry</p>
-                    <a href="tel:+916290197875" class="contact-number text-decoration-none">
-                        +91 62901 97875
-                    </a>
+                    @include('partials.phone-numbers', ['phoneLinkClass' => 'contact-number text-decoration-none'])
                 </div>
 
                 <div class="mt-4">

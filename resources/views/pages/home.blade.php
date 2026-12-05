@@ -1029,7 +1029,7 @@
             team can guide you about available courses and batch information.
           </p>
 
-          <p><i class="bi bi-telephone-fill me-2"></i> +91 8697573049</p>
+          <p><i class="bi bi-telephone-fill me-2"></i> @include('partials.phone-numbers')</p>
           <p><i class="bi bi-envelope-fill me-2"></i>info@medivanceedu.in</p>
           <p>
             <i class="bi bi-geo-alt-fill me-2"></i> Your Institute Address
