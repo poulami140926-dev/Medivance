@@ -20,7 +20,7 @@ class AdminSliderTest extends TestCase
         parent::setUp();
 
         Storage::fake('public');
-        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $this->actingAs(User::factory()->create(['role' => 'admin']), 'admin');
     }
 
     public function test_homepage_renders_only_active_slides_in_order(): void
@@ -109,10 +109,10 @@ class AdminSliderTest extends TestCase
 
     public function test_slider_management_requires_an_admin(): void
     {
-        auth()->logout();
+        auth('admin')->logout();
         $student = User::factory()->create(['role' => 'student']);
 
-        $this->actingAs($student)
+        $this->actingAs($student, 'admin')
             ->get(route('admin.slides.index'))
             ->assertForbidden();
     }

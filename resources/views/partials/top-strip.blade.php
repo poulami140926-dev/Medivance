@@ -8,6 +8,7 @@
     <div>
       <a href="{{ route('contact') }}">Admission Enquiry</a>
       <a href="{{ route('login') }}">Student Login</a>
+      <a href="{{ route('center.login') }}">Center Login</a>
     </div>
   </div>
 </div>

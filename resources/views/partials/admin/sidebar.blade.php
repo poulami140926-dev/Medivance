@@ -2,20 +2,9 @@
 <aside id="sidebar"
 class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091e3d]">
 
-  <a href="{{ route('home') }}" class="flex h-[78px] items-center gap-3 border-b border-white/10 px-5">
-    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-white">
-      <svg viewBox="0 0 48 48" class="h-9 w-9">
-        <path d="M4 18L24 8L44 18V38L24 28L4 38Z" fill="#0b3970"/>
-        <path d="M8 20L24 12L40 20L24 28Z" fill="#f8c832"/>
-        <path d="M24 28V42M4 18V38M44 18V38" stroke="#0b3970" stroke-width="2"/>
-        <path d="M17 8L24 4L31 8L24 12Z" fill="#0b3970"/>
-      </svg>
-    </div>
-    <div class="leading-tight">
-      <h2 class="text-[17px] font-extrabold tracking-tight text-white">MEDIVANCE</h2>
-      <p class="text-[9px] font-semibold tracking-[3px] text-slate-300">EDUCATION</p>
-    </div>
-    <button type="button" onclick="event.preventDefault(); toggleSidebar()" class="ml-auto text-white md:hidden">✕</button>
+  <a href="{{ route('home') }}" class="relative flex h-[86px] items-center justify-center border-b border-white/10 px-4">
+    <img src="{{ asset('img/medivance.png') }}" class="max-h-[58px] w-full rounded-lg bg-white p-1.5 object-contain" alt="Medivance Education">
+    <button type="button" onclick="event.preventDefault(); toggleSidebar()" class="absolute right-2 top-2 text-white md:hidden">✕</button>
   </a>
 
   <div class="px-5 pb-3 pt-6 text-[10px] font-bold uppercase tracking-widest text-slate-500">
@@ -24,13 +13,29 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
 
   <nav class="flex-1 space-y-1 overflow-y-auto px-3">
 
-    <a href="#" onclick="navigate('Overview',this)" class="nav-item active">
+    <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="3" y="3" width="8" height="8" rx="1"/>
         <rect x="14" y="3" width="7" height="5" rx="1"/>
         <rect x="14" y="11" width="7" height="10" rx="1"/>
         <rect x="3" y="14" width="8" height="7" rx="1"/>
       </svg> Dashboard
+    </a>
+
+    <a href="{{ route('admin.centers.index') }}" class="nav-item {{ request()->routeIs('admin.centers.index') ? 'active' : '' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 21h18"/>
+        <path d="M5 21V7l7-4 7 4v14"/>
+        <path d="M9 9h1m4 0h1m-6 4h1m4 0h1m-3 8v-4"/>
+      </svg> Centers List
+      <span class="ml-auto rounded-full {{ request()->routeIs('admin.centers.index') ? 'bg-navy/15 text-navy' : 'bg-white/10 text-slate-300' }} px-2 py-0.5 text-[10px]">4</span>
+    </a>
+
+    <a href="{{ route('admin.centers.create') }}" class="nav-item {{ request()->routeIs('admin.centers.create') ? 'active' : '' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+        <path d="M12 11v6m-3-3h6"/>
+      </svg> Add Center
     </a>
 
     <a href="#" onclick="navigate('Admissions',this)" class="nav-item">
@@ -48,11 +53,20 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
       </svg> Students
     </a>
 
-    <a href="#" onclick="navigate('Courses',this)" class="nav-item">
+    <a href="{{ route('admin.courses.index') }}" class="nav-item {{ request()->routeIs('admin.courses.index') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-      </svg> Courses
+      </svg> Course List
+      <span class="ml-auto rounded-full {{ request()->routeIs('admin.courses.index') ? 'bg-navy/15 text-navy' : 'bg-white/10 text-slate-300' }} px-2 py-0.5 text-[10px]">{{ $availableCourses->count() }}</span>
+    </a>
+
+    <a href="{{ route('admin.courses.create') }}" class="nav-item {{ request()->routeIs('admin.courses.create') ? 'active' : '' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+        <path d="M12 8v6m-3-3h6"/>
+      </svg> Add Course
     </a>
 
     <a href="#" onclick="navigate('Faculty',this)" class="nav-item">
@@ -111,7 +125,7 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
     <div class="flex items-center gap-3 rounded-lg bg-white/5 p-3">
       <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gold font-bold text-navy">AD</div>
       <div class="min-w-0 flex-1">
-        <p class="text-xs font-semibold text-white">{{ auth()->user()->name }}</p>
+        <p class="text-xs font-semibold text-white">{{ auth('admin')->user()->name }}</p>
         <p class="text-[10px] text-slate-400">Super Administrator</p>
       </div>
       <form method="POST" action="{{ route('admin.logout') }}">

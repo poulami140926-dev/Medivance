@@ -28,10 +28,9 @@
         <label class="mb-2 block text-xs font-semibold">Course</label>
         <select required name="course" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-navy">
           <option value="">Select Course</option>
-          <option>NEET Preparation</option>
-          <option>JEE Advanced</option>
-          <option>CBSE</option>
-          <option>Olympiad</option>
+          @foreach ($availableCourses as $course)
+            <option value="{{ $course->name }}">{{ $course->name }}</option>
+          @endforeach
         </select>
       </div>
 

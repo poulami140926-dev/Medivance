@@ -16,7 +16,7 @@ class AdminEnquiryFilterTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $this->actingAs(User::factory()->create(['role' => 'admin']), 'admin');
     }
 
     public function test_admin_can_filter_enquiries_by_source_date_range_and_search(): void

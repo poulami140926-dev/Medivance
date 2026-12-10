@@ -24,7 +24,7 @@ class AdminAuthenticationTest extends TestCase
             'remember' => 'on',
         ])->assertRedirect(route('admin.dashboard'));
 
-        $this->assertAuthenticatedAs($admin);
+        $this->assertAuthenticatedAs($admin, 'admin');
         $this->get(route('admin.dashboard'))->assertOk();
     }
 
@@ -41,7 +41,7 @@ class AdminAuthenticationTest extends TestCase
         ])->assertRedirect(route('admin.login'))
             ->assertSessionHasErrors('email');
 
-        $this->assertGuest();
+        $this->assertGuest('admin');
     }
 
     public function test_only_an_admin_can_view_the_dashboard(): void
@@ -51,7 +51,7 @@ class AdminAuthenticationTest extends TestCase
 
         $student = User::factory()->create(['role' => 'student']);
 
-        $this->actingAs($student)
+        $this->actingAs($student, 'admin')
             ->get(route('admin.dashboard'))
             ->assertForbidden();
     }
@@ -60,11 +60,11 @@ class AdminAuthenticationTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
-        $this->actingAs($admin)
+        $this->actingAs($admin, 'admin')
             ->post(route('admin.logout'))
             ->assertRedirect(route('admin.login'));
 
-        $this->assertGuest();
+        $this->assertGuest('admin');
     }
 
     public function test_the_admin_seeder_uses_configured_credentials(): void

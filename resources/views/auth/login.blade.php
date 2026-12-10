@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Login | Medivance Education</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/medivance.png') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -248,7 +249,7 @@
 
         <div class="login-card text-center">
 
-            <img src="{{ asset('img/logo.png') }}" class="login-logo" alt="Medivance Education">
+            <img src="{{ asset('img/medivance.png') }}" class="login-logo" alt="Medivance Education">
 
             <h2 class="login-title">Welcome Back!</h2>
 

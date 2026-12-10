@@ -33,7 +33,7 @@ php artisan db:seed
 php artisan storage:link
 ```
 
-Sign in at `/admin/login`, then use **Home Slider** to manage banners or **Enquiries** to view website submissions and which page/form they came from. Enquiry submissions are saved to the database; each public form includes a honeypot field and is rate-limited. Uploaded banner files use Laravel's public storage disk. Rerunning the seeder updates the configured admin account and only adds the default slider banners when none exist.
+Sign in at `/admin/login` to manage courses, banners, and website enquiries. The database seeder adds the initial course catalog without overwriting existing courses. Enquiry submissions are saved to the database; each public form includes a honeypot field and is rate-limited. Uploaded banner files use Laravel's public storage disk. Rerunning the seeder updates the configured admin account and only adds default slider banners when none exist.
 
 ## Deploying on Windows IIS
 

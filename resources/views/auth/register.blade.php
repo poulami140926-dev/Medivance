@@ -59,10 +59,11 @@
                         <label class="form-label">Select Course</label>
                         <select name="course" class="form-select" required>
                             <option value="">Choose your course</option>
-                            <option value="NEET">NEET Preparation</option>
-                            <option value="JEE">JEE Preparation</option>
-                            <option value="Foundation">Foundation Classes</option>
-                            <option value="JEE Advanced">JEE Advanced</option>
+                            @foreach ($courses as $course)
+                                <option value="{{ $course->name }}" @selected(old('course') === $course->name)>
+                                    {{ $course->name }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
 

@@ -1,13 +1,10 @@
 ﻿@extends('layouts.app')
 @section('title', 'Scholarship | Medivance Education')
 @section('content')
-
-<div class="mstar-page">
-
-       <section class="contact-banner">
+    <div class="mstar-page">
+        <section class="contact-banner">
             <img src="{{ asset('img/schl.png') }}" alt="Contact Medivance Education">
         </section>
-
         <!-- QUICK DETAILS -->
         <div class="quick-details">
             <div class="container">
@@ -50,7 +47,7 @@
         </div>
 
         <!-- EXAM DETAILS -->
-        <section class="mstar-section details-section" >
+        <section class="mstar-section details-section">
             <div class="container">
 
                 <div class="text-center mb-5">
@@ -130,7 +127,6 @@
                 </div>
             </div>
         </section>
-
         <!-- REWARDS -->
         <section class="mstar-section rewards-section">
             <div class="container">
@@ -149,7 +145,7 @@
                     <div class="col-md-6 col-lg-3">
                         <div class="reward-card">
                             <div class="reward-icon">
-                               <img src="{{ asset('img/schol.gif') }}">
+                                <img src="{{ asset('img/schol.gif') }}">
                             </div>
                             <h5>100% Scholarship</h5>
                             <p>
@@ -357,7 +353,9 @@
 
                 <div class="mt-4">
                     <p class="mb-1">For Admission & Enquiry</p>
-                    @include('partials.phone-numbers', ['phoneLinkClass' => 'contact-number text-decoration-none'])
+                    @include('partials.phone-numbers', [
+                        'phoneLinkClass' => 'contact-number text-decoration-none',
+                    ])
                 </div>
 
                 <div class="mt-4">
@@ -375,4 +373,3 @@
 
     </div>
 @endsection
-

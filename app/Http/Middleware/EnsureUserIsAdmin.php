@@ -12,11 +12,13 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! Auth::check()) {
+        $guard = Auth::guard('admin');
+
+        if (! $guard->check()) {
             return redirect()->guest(route('admin.login'));
         }
 
-        abort_unless(Auth::user() instanceof User && Auth::user()->isAdmin(), 403);
+        abort_unless($guard->user() instanceof User && $guard->user()->isAdmin(), 403);
 
         return $next($request);
     }

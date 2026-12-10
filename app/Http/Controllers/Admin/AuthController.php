@@ -12,7 +12,9 @@ class AuthController extends Controller
 {
     public function showLogin(): View|RedirectResponse
     {
-        if (Auth::check() && Auth::user()->isAdmin()) {
+        $guard = Auth::guard('admin');
+
+        if ($guard->check() && $guard->user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -26,7 +28,7 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt(
+        if (Auth::guard('admin')->attempt(
             [...$credentials, 'role' => 'admin'],
             $request->boolean('remember')
         )) {
@@ -42,9 +44,8 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        Auth::guard('admin')->logout();
+        $request->session()->regenerate();
 
         return redirect()->route('admin.login');
     }

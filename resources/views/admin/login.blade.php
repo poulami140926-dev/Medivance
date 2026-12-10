@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login | Medivance Education</title>
+<link rel="icon" type="image/png" href="{{ asset('img/medivance.png') }}">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
@@ -36,19 +37,9 @@ body { font-family: Inter, sans-serif; }
 
       <!-- Brand Header -->
       <div class="mb-7 flex flex-col items-center text-center">
-        <a href="{{ route('home') }}" class="flex items-center gap-3">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-lg">
-            <svg viewBox="0 0 48 48" class="h-9 w-9">
-              <path d="M4 18L24 8L44 18V38L24 28L4 38Z" fill="#0b3970"/>
-              <path d="M8 20L24 12L40 20L24 28Z" fill="#f8c832"/>
-              <path d="M24 28V42M4 18V38M44 18V38" stroke="#0b3970" stroke-width="2"/>
-              <path d="M17 8L24 4L31 8L24 12Z" fill="#0b3970"/>
-            </svg>
-          </div>
-          <div class="text-left leading-tight">
-            <h1 class="text-xl font-extrabold tracking-tight text-white">MEDIVANCE</h1>
-            <p class="text-[10px] font-semibold tracking-[3.5px] text-gold">ADMIN PORTAL</p>
-          </div>
+        <a href="{{ route('home') }}" class="flex flex-col items-center gap-2">
+          <img src="{{ asset('img/medivance.png') }}" class="w-[250px] rounded-xl bg-white p-2 shadow-lg" alt="Medivance Education">
+          <span class="text-[10px] font-semibold tracking-[3.5px] text-gold">ADMIN PORTAL</span>
         </a>
       </div>
 

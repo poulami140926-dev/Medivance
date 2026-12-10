@@ -43,8 +43,8 @@
           <p class="text-xs font-medium text-slate-500">Active Courses</p>
           <span class="rounded-lg bg-amber-50 p-2 text-amber-700">▤</span>
         </div>
-        <h3 class="mt-4 text-3xl font-bold text-navy">24</h3>
-        <p class="mt-2 text-[11px] text-slate-400">Across 4 categories</p>
+        <h3 class="mt-4 text-3xl font-bold text-navy">{{ $activeCourseCount }}</h3>
+        <p class="mt-2 text-[11px] text-slate-400">Across {{ $activeCourseCategoryCount }} categories</p>
       </div>
 
       <div class="metric">
@@ -293,14 +293,14 @@
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">＋</span>
             <span class="mt-3 block text-[11px] font-semibold">Add Student</span>
           </button>
-          <button onclick="navigate('Courses')" class="rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50">
+          <a href="{{ route('admin.centers.create') }}" class="rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700">＋</span>
-            <span class="mt-3 block text-[11px] font-semibold">Add Course</span>
-          </button>
-          <button onclick="navigate('Faculty')" class="rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50">
+            <span class="mt-3 block text-[11px] font-semibold">Add Center</span>
+          </a>
+          <a href="{{ route('admin.courses.create') }}" class="rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">＋</span>
-            <span class="mt-3 block text-[11px] font-semibold">Add Faculty</span>
-          </button>
+            <span class="mt-3 block text-[11px] font-semibold">Add Course</span>
+          </a>
           <button onclick="navigate('Website Content')" class="rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-700">✎</span>
             <span class="mt-3 block text-[11px] font-semibold">Edit Website</span>

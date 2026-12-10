@@ -180,14 +180,12 @@
                                         <label class="form-label">Interested Course *</label>
                                         <select class="form-select" name="contact[course]" required>
                                             <option value="">Select Course</option>
-                                            <option @selected(old('contact.course') === 'NEET-UG')>NEET-UG</option>
-                                            <option @selected(old('contact.course') === 'JEE Main & Advanced')>JEE Main & Advanced</option>
-                                            <option @selected(old('contact.course') === 'Foundation Programme')>Foundation Programme</option>
-                                            <option @selected(old('contact.course') === 'CBSE & Board Excellence')>CBSE & Board Excellence</option>
-                                            <option @selected(old('contact.course') === 'Olympiad Excellence')>Olympiad Excellence</option>
-                                            <option @selected(old('contact.course') === 'GATE Engineering Prep')>GATE Engineering Prep</option>
-                                            <option @selected(old('contact.course') === 'UPSC Civil Services')>UPSC Civil Services</option>
-                                            <option @selected(old('contact.course') === 'M-STAR Scholarship Test 2026')>M-STAR Scholarship Test 2026</option>
+                                            @foreach ($courses as $course)
+                                                <option value="{{ $course->name }}"
+                                                    @selected(old('contact.course', request('course')) === $course->name)>
+                                                    {{ $course->name }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
 

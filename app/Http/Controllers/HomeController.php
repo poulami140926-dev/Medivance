@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use App\Models\SliderSlide;
 use Illuminate\View\View;
 
@@ -14,7 +15,8 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
+        $courses = Course::available()->orderBy('name')->get();
 
-        return view('pages.home', compact('slides'));
+        return view('pages.home', compact('slides', 'courses'));
     }
 }

@@ -154,7 +154,7 @@ class EnquirySubmissionTest extends TestCase
 
         $admin = User::factory()->create(['role' => 'admin']);
 
-        $this->actingAs($admin)
+        $this->actingAs($admin, 'admin')
             ->get(route('admin.enquiries.index'))
             ->assertOk()
             ->assertSee('Admin View Student')

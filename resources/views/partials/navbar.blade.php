@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg main-nav">
   <div class="container">
     <a class="navbar-brand" href="{{ route('home') }}">
-      <img src="{{ asset('img/logo.png') }}" class="nav-logo" alt="Medivance Education" />
+      <img src="{{ asset('img/medivance.png') }}" class="nav-logo" alt="Medivance Education" />
     </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">

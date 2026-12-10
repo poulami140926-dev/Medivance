@@ -43,59 +43,27 @@
   <section class="quick-bar">
     <div class="container">
         <div class="row g-3">
-
+          @foreach ($courses->groupBy('category') as $category => $categoryCourses)
+            @php
+              $categoryIcon = match (strtolower($category)) {
+                'neet' => 'bi-heart-pulse',
+                'jee' => 'bi-cpu',
+                'foundation' => 'bi-book',
+                'board' => 'bi-mortarboard',
+                default => 'bi-journal-bookmark',
+              };
+            @endphp
             <div class="col-6 col-lg-3">
-                <a href="{{ route('courses') }}" class="quick-item">
-                    <div class="quick-icon">
-                        <i class="bi bi-heart-pulse"></i>
-                    </div>
-                    <div class="quick-text">
-                        <strong>NEET</strong>
-                        <small>Medical Entrance</small>
-                    </div>
-                    <i class="bi bi-arrow-right quick-arrow"></i>
-                </a>
+              <a href="{{ route('courses') }}" class="quick-item">
+                <div class="quick-icon"><i class="bi {{ $categoryIcon }}"></i></div>
+                <div class="quick-text">
+                  <strong>{{ strtoupper($category) }}</strong>
+                  <small>{{ $categoryCourses->count() }} {{ \Illuminate\Support\Str::plural('course', $categoryCourses->count()) }}</small>
+                </div>
+                <i class="bi bi-arrow-right quick-arrow"></i>
+              </a>
             </div>
-
-            <div class="col-6 col-lg-3">
-                <a href="{{ route('courses') }}" class="quick-item">
-                    <div class="quick-icon">
-                        <i class="bi bi-cpu"></i>
-                    </div>
-                    <div class="quick-text">
-                        <strong>JEE</strong>
-                        <small>Engineering Entrance</small>
-                    </div>
-                    <i class="bi bi-arrow-right quick-arrow"></i>
-                </a>
-            </div>
-
-            <div class="col-6 col-lg-3">
-                <a href="{{ route('courses') }}" class="quick-item">
-                    <div class="quick-icon">
-                        <i class="bi bi-book"></i>
-                    </div>
-                    <div class="quick-text">
-                        <strong>FOUNDATION</strong>
-                        <small>Classes 8–10</small>
-                    </div>
-                    <i class="bi bi-arrow-right quick-arrow"></i>
-                </a>
-            </div>
-
-            <div class="col-6 col-lg-3">
-                <a href="{{ route('courses') }}" class="quick-item">
-                    <div class="quick-icon">
-                        <i class="bi bi-trophy"></i>
-                    </div>
-                    <div class="quick-text">
-                        <strong>JEE ADVANCED</strong>
-                        <small>Advanced Problem Solving</small>
-                    </div>
-                    <i class="bi bi-arrow-right quick-arrow"></i>
-                </a>
-            </div>
-
+          @endforeach
         </div>
     </div>
 </section>
@@ -181,81 +149,35 @@
       </div>
 
       <div class="row g-4">
-        <!-- MEDI NURTURE -->
-        <div class="col-md-6 col-lg-4">
-         <div class="course-fee-card offline-card">
-            <div class="course-card-top">
-              <div class="course-card-icon">
-                <i class="bi bi-clipboard2-pulse"></i>
+        @forelse ($courses as $course)
+          <div class="col-md-6 col-lg-4">
+            <div class="course-fee-card offline-card {{ $loop->first ? 'featured-course' : '' }}">
+              <div class="course-card-top">
+                <div class="course-card-icon">
+                  <i class="bi {{ $course->icon }}"></i>
+                </div>
+                <div>
+                  <span class="course-level">{{ $course->target_class }}</span>
+                  <h4>{{ $course->name }}</h4>
+                </div>
               </div>
-              <div>
-                <span class="course-level">CLASS XI</span>
-                <h4>NEET Achiever</h4>
+              <p>{{ $course->description }}</p>
+              <div class="course-price">
+                <i class="bi bi-currency-rupee"></i>
+                {{ $course->offline_fee !== null ? number_format($course->offline_fee) : ($course->online_fee !== null ? number_format($course->online_fee) : 'Contact us') }}
+                @if ($course->offline_fee !== null || $course->online_fee !== null)
+                  <small>/ Year</small>
+                @endif
               </div>
+              <div class="course-duration"><i class="bi bi-clock"></i> {{ $course->duration }}</div>
+              <a href="{{ route('contact', ['course' => $course->name]) }}" class="course-enquire-btn">
+                Enquire Now <i class="bi bi-arrow-right"></i>
+              </a>
             </div>
-            <p>
-              Two-year classroom programme for medical entrance preparation.
-            </p>
-            <div class="course-price"><i class="bi bi-currency-rupee"></i>30,000 <small>/ Year</small></div>
-            <div class="course-duration">
-              <i class="bi bi-clock"></i> 2 Years
-            </div>
-            <a href="{{ route('contact') }}" class="course-enquire-btn">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </a>
           </div>
-        </div>
-
-        <!-- MEDI ACHIEVER -->
-        <div class="col-md-6 col-lg-4">
-         <div class="course-fee-card offline-card featured-course">
-            <div class="course-card-top">
-              <div class="course-card-icon yellow-icon">
-                <i class="bi bi-diagram-3"></i>
-              </div>
-              <div>
-                <span class="course-level">CLASS XII</span>
-                <h4>NEET Target</h4>
-              </div>
-            </div>
-            <p>Focused one-year classroom preparation for NEET examination.</p>
-            <div class="course-price"><i class="bi bi-currency-rupee"></i>35,000 <small>/ Annual</small></div>
-            <div class="course-duration">
-              <i class="bi bi-clock"></i> 1 Year
-            </div>
-            <a href="{{ route('contact') }}" class="course-enquire-btn">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- MEDI ASPIRE NEET -->
-        <div class="col-md-6 col-lg-4">
-           <div class="course-fee-card offline-card">
-            <div class="course-card-top">
-              <div class="course-card-icon">
-                <i class="bi bi-atom"></i>
-              </div>
-              <div>
-                <span class="course-level">CLASS XI</span>
-                <h4>JEE Achiever</h4>
-              </div>
-            </div>
-            <p>
-              Two-year classroom programme for engineering entrance preparation.
-            </p>
-            <div class="course-price"><i class="bi bi-currency-rupee"></i>30,000 <small>/ Year</small></div>
-            <div class="course-duration">
-              <i class="bi bi-clock"></i> 2 Years
-            </div>
-            <a href="{{ route('contact') }}" class="course-enquire-btn">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- MEDI TARGET NEET -->
-      
+        @empty
+          <div class="col-12 text-center text-muted">Courses will be announced soon.</div>
+        @endforelse
       </div>
 
       <div class="text-center mt-5">
@@ -479,104 +401,33 @@
             </div>
           </div>
 
-          <!-- NEET GROUP -->
-          <div class="academic-group neet-group">
-            <div class="group-label">
-              <div class="group-icon">
-                <i class="bi bi-heart-pulse"></i>
+          @forelse ($courses->groupBy('category') as $category => $categoryCourses)
+            @php
+              $categoryIcon = match (strtolower($category)) {
+                'neet' => 'bi-heart-pulse',
+                'jee' => 'bi-atom',
+                default => 'bi-book',
+              };
+            @endphp
+            <div class="academic-group {{ strtolower($category) === 'neet' ? 'neet-group' : 'jee-group school-group' }}">
+              <div class="group-label">
+                <div class="group-icon"><i class="bi {{ $categoryIcon }}"></i></div>
+                <strong>{{ $category }}</strong>
+                <span>Programmes</span>
               </div>
-
-              <strong>NEET</strong>
-              <span>Programmes</span>
-            </div>
-
-            <div class="group-courses">
-              <div class="academic-row">
-                <div class="programme-name">NEET Achiever</div>
-                <div class="programme-target">Class XI</div>
-                <div class="programme-duration">2 Years</div>
-              </div>
-
-              <div class="academic-row">
-                <div class="programme-name">NEET Target</div>
-                <div class="programme-target">Class XII</div>
-                <div class="programme-duration">1 Year</div>
-              </div>
-
-              <div class="academic-row">
-                <div class="programme-name">NEET Repeater</div>
-                <div class="programme-target">Class XII Passed</div>
-                <div class="programme-duration">1 Year</div>
+              <div class="group-courses">
+                @foreach ($categoryCourses as $course)
+                  <div class="academic-row">
+                    <div class="programme-name">{{ $course->name }}</div>
+                    <div class="programme-target">{{ $course->target_class }}</div>
+                    <div class="programme-duration">{{ $course->duration }}</div>
+                  </div>
+                @endforeach
               </div>
             </div>
-          </div>
-
-          <!-- JEE GROUP -->
-          <div class="academic-group jee-group">
-            <div class="group-label">
-              <div class="group-icon">
-                <i class="bi bi-atom"></i>
-              </div>
-
-              <strong>JEE</strong>
-              <span>Programmes</span>
-            </div>
-
-            <div class="group-courses">
-              <div class="academic-row">
-                <div class="programme-name">JEE Achiever</div>
-                <div class="programme-target">Class XI</div>
-                <div class="programme-duration">2 Years</div>
-              </div>
-
-              <div class="academic-row">
-                <div class="programme-name">JEE Target</div>
-                <div class="programme-target">Class XII</div>
-                <div class="programme-duration">1 Year</div>
-              </div>
-
-              <div class="academic-row">
-                <div class="programme-name">JEE Repeater</div>
-                <div class="programme-target">Class XII Passed</div>
-                <div class="programme-duration">1 Year</div>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="academic-group jee-group school-group">
-            <div class="group-label">
-
-              <div class="group-icon">
-                <i class="bi bi-atom"></i>
-              </div>
-
-              <strong>School</strong>
-              <span>Programmes</span>
-            </div>
-
-            <div class="group-courses">
-              <div class="academic-row">
-                <div class="programme-name">Foundation</div>
-                <div class="programme-target">Classes VII–X</div>
-                <div class="programme-duration">2 Years</div>
-              </div>
-
-              <div class="academic-row">
-                <div class="programme-name">Board Excellence</div>
-                <div class="programme-target">Classes IX–XII</div>
-                <div class="programme-duration">Annual</div>
-              </div>
-
-              <div class="academic-row">
-                <div class="programme-name">Olympiad Excellence</div>
-                <div class="programme-target">Classes VII–X</div>
-                <div class="programme-duration">Annual</div>
-              </div>
-            </div>
-          </div>
-
-
+          @empty
+            <p class="p-4 text-center text-muted">Courses will be announced soon.</p>
+          @endforelse
         </div>
 
         <!-- OTHER PROGRAMMES -->
@@ -958,9 +809,8 @@
               </h2>
               <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                 <div class="accordion-body">
-                  Medivance's planned academic programs include NEET, JEE,
-                  Foundation and JEE Advanced preparation. Contact the
-                  institute for current batches.
+                  Current programmes include {{ $courses->pluck('category')->unique()->join(', ') ?: 'new academic programmes' }}.
+                  Contact the institute for current batches.
                 </div>
               </div>
             </div>
@@ -1070,10 +920,11 @@
                 <div class="col-md-6">
                   <select name="home[course]" class="form-select" required>
                     <option value="">Select Course</option>
-                    <option @selected(old('home.course') === 'NEET')>NEET</option>
-                    <option @selected(old('home.course') === 'JEE')>JEE</option>
-                    <option @selected(old('home.course') === 'Foundation')>Foundation</option>
-                    <option @selected(old('home.course') === 'JEE Advanced')>JEE Advanced</option>
+                    @foreach ($courses as $course)
+                      <option value="{{ $course->name }}" @selected(old('home.course', request('course')) === $course->name)>
+                        {{ $course->name }}
+                      </option>
+                    @endforeach
                   </select>
                 </div>
 
