@@ -38,15 +38,14 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
       </svg> Add Center
     </a>
 
-    <a href="#" onclick="navigate('Admissions',this)" class="nav-item">
+    <a href="{{ route('admin.admissions.index') }}" class="nav-item {{ request()->routeIs('admin.admissions.*') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <circle cx="9" cy="7" r="4"/>
         <path d="M2 21v-2a7 7 0 0114 0v2M19 8v6m3-3h-6"/>
       </svg> Admissions
-      <span class="ml-auto rounded-full bg-white/10 px-2 py-1 text-[10px]">18</span>
     </a>
 
-    <a href="#" onclick="navigate('Students',this)" class="nav-item">
+    <a href="{{ route('admin.students.index') }}" class="nav-item {{ request()->routeIs('admin.students.*') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M2 9l10-5 10 5-10 5z"/>
         <path d="M6 11v5c4 3 8 3 12 0v-5"/>
@@ -93,6 +92,20 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
       Management
     </div>
 
+    <a href="{{ route('admin.receipts.index') }}" class="nav-item {{ request()->routeIs('admin.receipts.*') ? 'active' : '' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+        <path d="M9 8h6M9 12h6M9 16h3"/>
+      </svg> Fee Receipts
+    </a>
+
+    <a href="{{ route('admin.expenses.index') }}" class="nav-item {{ request()->routeIs('admin.expenses.*') ? 'active' : '' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 5h16M6 5v15h12V5M9 9h6M9 13h6"/>
+        <path d="m8 3 2 2m4-2 2 2"/>
+      </svg> Center Expenses
+    </a>
+
     <a href="#" onclick="navigate('Reviews',this)" class="nav-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="m12 3 3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z"/>
@@ -106,7 +119,7 @@ class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091
       </svg> Home Slider
     </a>
 
-    <a href="#" onclick="navigate('Reports',this)" class="nav-item">
+    <a href="{{ route('admin.reports') }}" class="nav-item {{ request()->routeIs('admin.reports') ? 'active' : '' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M4 20V4m0 16h17M8 15l4-4 3 2 5-7"/>
       </svg> Reports

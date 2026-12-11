@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\StudyCenter;
+use App\Models\User;
 use Database\Seeders\CourseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -36,6 +36,7 @@ class CenterPanelTest extends TestCase
             '/center/student-register' => 'New Student Registration Wizard',
             '/center/students' => 'Students Directory',
             '/center/courses' => 'Course List & Fee Structure',
+            '/center/batches' => 'Center Batches',
             '/center/payments' => 'Fee Payment & Collection',
             '/center/expenses' => 'Add New Expense',
             '/center/reports' => 'Datewise Income & Expense Report',

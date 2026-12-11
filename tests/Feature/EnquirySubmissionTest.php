@@ -22,8 +22,16 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('img/medivance-qr.jpeg')
             ->assertSee('name="home[transaction_id]"', false)
             ->assertSee('info@medivanceedu.in')
-            ->assertSee('Terms and Conditions (PDF)')
-            ->assertSee('Medivance_Education_t&amp;c_2027-28.pdf', false)
+            ->assertSee('Your Ambition. Your Academic Pathway.')
+            ->assertSee('Explore NEET-UG')
+            ->assertSee('img/neet-heart.png')
+            ->assertSee('JEE Main & Advanced')
+            ->assertSee('img/jee-engineering.png')
+            ->assertDontSee('bi bi-gear-wide-connected', false)
+            ->assertSee('CBSE & School Examinations')
+            ->assertSee('Olympiad Preparation')
+            ->assertSee('href="'.route('terms').'"', false)
+            ->assertSee('Terms and Conditions')
             ->assertSee('data-terms-consent', false)
             ->assertSee('data-terms-checkbox', false)
             ->assertSee('id="terms-home-bottom"', false)
@@ -51,6 +59,18 @@ class EnquirySubmissionTest extends TestCase
             ->assertSee('+91 62901 97875')
             ->assertDontSee('6290 197 875')
             ->assertSee('8697573049');
+    }
+
+    public function test_terms_and_conditions_are_available_as_an_html_page(): void
+    {
+        $this->get(route('terms'))
+            ->assertOk()
+            ->assertSee('Terms & Conditions')
+            ->assertSee('Scholarships & Student Support')
+            ->assertSee('Admission, Withdrawal & Refund')
+            ->assertSee('The centre will not impose a blanket')
+            ->assertSee('Applicable rules')
+            ->assertDontSee('application/pdf');
     }
 
     public function test_home_popup_submission_is_saved_with_its_source(): void

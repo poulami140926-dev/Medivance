@@ -3,7 +3,6 @@
     <input class="form-check-input" type="checkbox" id="terms-{{ $formKey }}"
       required data-terms-checkbox>
     <label class="form-check-label" for="terms-{{ $formKey }}">I accept the</label>
-    <a href="{{ asset('img/Medivance_Education_t&c_2027-28.pdf') }}"
-      target="_blank" rel="noopener noreferrer">Terms and Conditions (PDF)</a>.
+    <a href="{{ route('terms') }}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.
   </div>
 </div>

@@ -190,160 +190,73 @@
   </section>
 
 
-  <section class="section-padding">
+  <section class="programme-showcase">
     <div class="container">
-      <div class="text-center mb-5">
-        <span class="section-tag">WHAT WE OFFER</span>
-        <h2 class="section-title">Our Academic Programmes</h2>
-        <p class="section-desc">
-          Structured academic preparation for every stage of a student's
-          learning journey.
-        </p>
+      <header class="programme-showcase-heading text-center">
+        <span class="programme-showcase-kicker">OUR ACADEMIC PROGRAMMES</span>
+        <h2>Your Ambition. Your Academic Pathway.</h2>
+        <p>Prepare with Kota-experienced faculty, right here in Arambagh.</p>
+      </header>
+
+      <div class="programme-feature-grid">
+        <article class="programme-feature programme-feature-neet">
+          <div class="programme-feature-copy">
+            <span class="programme-feature-label">FOR MEDICAL ASPIRANTS</span>
+            <h3>NEET-UG</h3>
+            <p>Build strong concepts and prepare with focused practice, mock tests and academic mentorship.</p>
+            <a href="{{ route('courses') }}" class="programme-feature-link">
+              Explore NEET-UG <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="programme-feature-art" aria-hidden="true">
+            <img class="programme-art-image" src="{{ asset('img/neet-heart.png') }}" alt="" />
+          </div>
+        </article>
+
+        <article class="programme-feature programme-feature-jee">
+          <div class="programme-feature-copy">
+            <span class="programme-feature-label">FOR ENGINEERING ASPIRANTS</span>
+            <h3>JEE Main &amp; Advanced</h3>
+            <p>Strengthen Physics, Chemistry and Mathematics with structured problem-solving practice.</p>
+            <a href="{{ route('courses') }}" class="programme-feature-link">
+              Explore JEE <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="programme-feature-art" aria-hidden="true">
+            <img class="programme-engineering-art" src="{{ asset('img/jee-engineering.png') }}" alt="" />
+           
+          </div>
+        </article>
       </div>
 
-      <div class="programme-roadmap-section">
-        <div class="programme-roadmap">
-          <div class="roadmap-line">
-            <svg viewBox="0 0 1200 250" preserveAspectRatio="none">
-              <path d="M40,125
-             C140,125 140,45 240,45
-             S340,205 440,205
-             S540,45 640,45
-             S740,205 840,205
-             S940,45 1040,45
-             S1140,125 1160,125" fill="none" stroke="#0d6efd" stroke-width="7" stroke-linecap="round"
-                stroke-linejoin="round" stroke-dasharray="none" />
-            </svg>
-          </div>
+      <div class="programme-pathway-grid">
+        <article class="programme-pathway-card">
+          <span class="programme-pathway-icon"><i class="bi bi-book-half" aria-hidden="true"></i></span>
+          <h3>Foundation Classes</h3>
+          <p>Classes VII–XII · Build strong academic fundamentals.</p>
+          <a href="{{ route('courses') }}">Explore <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </article>
 
-          <div class="roadmap-items">
-            <!-- 01 -->
-            <div class="roadmap-programme rp-1">
-              <div class="roadmap-point">
-                <span>01</span>
-              </div>
+        <article class="programme-pathway-card">
+          <span class="programme-pathway-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+          <h3>CBSE &amp; School Examinations</h3>
+          <p>Academic excellence with strong foundations.</p>
+          <a href="{{ route('courses') }}">Explore <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </article>
 
-              <div class="roadmap-content">
-                <div class="roadmap-icon">
-                  <i class="bi bi-heart-pulse"></i>
-                </div>
+        <article class="programme-pathway-card">
+          <span class="programme-pathway-icon"><i class="bi bi-display" aria-hidden="true"></i></span>
+          <h3>Hybrid Learning &amp; Test Series</h3>
+          <p>Flexible learning with regular tests and progress reviews.</p>
+          <a href="{{ route('courses') }}">Explore <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </article>
 
-                <small>MEDICAL ENTRANCE</small>
-                <h4>NEET-UG</h4>
-
-                <p>
-                  Classes XI–XII & Repeaters. NCERT learning, Biology
-                  mastery, mock tests and mentorship.
-                </p>
-              </div>
-            </div>
-
-            <!-- 02 -->
-            <div class="roadmap-programme rp-2">
-              <div class="roadmap-point">
-                <span>02</span>
-              </div>
-
-              <div class="roadmap-content">
-                <div class="roadmap-icon">
-                  <i class="bi bi-atom"></i>
-                </div>
-
-                <small>ENGINEERING ENTRANCE</small>
-                <h4>JEE Main & Advanced</h4>
-
-                <p>
-                  Physics, Chemistry and Mathematics with advanced
-                  problem-solving and exam preparation.
-                </p>
-              </div>
-            </div>
-
-            <!-- 03 -->
-            <div class="roadmap-programme rp-3">
-              <div class="roadmap-point">
-                <span>03</span>
-              </div>
-
-              <div class="roadmap-content">
-                <div class="roadmap-icon">
-                  <i class="bi bi-droplet"></i>
-                </div>
-
-                <small>EARLY LEARNING</small>
-                <h4>Foundation</h4>
-
-                <p>
-                  Classes VII–X. Science, Mathematics, Olympiads and
-                  competitive learning foundations.
-                </p>
-              </div>
-            </div>
-
-            <!-- 04 -->
-            <div class="roadmap-programme rp-4">
-              <div class="roadmap-point">
-                <span>04</span>
-              </div>
-
-              <div class="roadmap-content">
-                <div class="roadmap-icon">
-                  <i class="bi bi-buildings"></i>
-                </div>
-
-                <small>BOARD PREPARATION</small>
-                <h4>CBSE & Boards</h4>
-
-                <p>
-                  Classes IX–XII. Revision, concept strengthening, mock
-                  examinations and board preparation.
-                </p>
-              </div>
-            </div>
-
-            <!-- 05 -->
-            <div class="roadmap-programme rp-5">
-              <div class="roadmap-point">
-                <span>05</span>
-              </div>
-
-              <div class="roadmap-content">
-                <div class="roadmap-icon">
-                  <i class="bi bi-display"></i>
-                </div>
-
-                <small>FLEXIBLE LEARNING</small>
-                <h4>Hybrid & Test Series</h4>
-
-                <p>
-                  Online & offline classes, CBT/OMR tests, doubt sessions
-                  and performance analysis.
-                </p>
-              </div>
-            </div>
-
-            <!-- 06 -->
-            <div class="roadmap-programme rp-6">
-              <div class="roadmap-point">
-                <span>06</span>
-              </div>
-
-              <div class="roadmap-content">
-                <div class="roadmap-icon">
-                  <i class="bi bi-award"></i>
-                </div>
-
-                <small>COMPETITIVE SKILLS</small>
-                <h4>Olympiad</h4>
-
-                <p>
-                  Classes VII–X. Olympiad-focused learning, academic
-                  enrichment and analytical thinking.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <article class="programme-pathway-card">
+          <span class="programme-pathway-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span>
+          <h3>Olympiad Preparation</h3>
+          <p>Build confidence and a strong competitive edge.</p>
+          <a href="{{ route('courses') }}">Explore <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </article>
       </div>
     </div>
   </section>
@@ -486,7 +399,7 @@
     </section> -->
 
   <!-- FACULTY -->
-  <section class="section-space wave-bg-section">
+  <section class="d-none section-space wave-bg-section">
     <div class="container">
       <div class="text-center mb-5">
         <span class="section-kicker">OUR FACULTY</span>
@@ -584,7 +497,7 @@
     </section> -->
 
   <!-- TESTIMONIALS -->
-  <section class="section-space testimonial-section">
+  <section class="d-none section-space testimonial-section">
     <div class="container">
       <div class="text-center mb-5">
         <span class="section-kicker">STUDENT VOICES</span>
@@ -727,7 +640,7 @@
   </section>
 
   <!-- BLOG / RESOURCES -->
-  <section class="section-space course-section" id="resources">
+  <section class="d-none section-space course-section" id="resources">
     <div class="container">
       <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
         <div>
@@ -791,7 +704,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section-space faq-section">
+  <section class="d-none section-space faq-section">
     <div class="container">
       <div class="text-center mb-5">
         <span class="section-kicker">HAVE QUESTIONS?</span>

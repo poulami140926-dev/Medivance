@@ -254,21 +254,29 @@
             <h2 class="login-title">Welcome Back!</h2>
 
             <p class="login-subtitle">
-                Login to access your student learning portal
+                Sign in with the phone number and temporary password provided by your study center.
             </p>
 
-            <form action="#" method="post">
+            <form action="{{ route('student.login.submit') }}" method="post">
                 @csrf
 
+                @if ($errors->any())
+                    <div class="alert alert-danger py-2 text-start small" role="alert">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
                 <div class="text-start mb-3">
-                    <label class="form-label">Student ID / Mobile Number</label>
+                    <label class="form-label" for="student_phone">Student mobile number</label>
 
                     <div class="input-group">
                         <span class="input-group-text">
-                            <i class="bi bi-person"></i>
+                            <i class="bi bi-telephone"></i>
                         </span>
 
-                        <input type="text" name="login" class="form-control" placeholder="Enter your Student ID" required>
+                        <input type="tel" id="student_phone" name="student_phone" class="form-control"
+                            value="{{ old('student_phone') }}" placeholder="10-digit mobile number"
+                            inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
                     </div>
                 </div>
 
@@ -281,28 +289,12 @@
                         </span>
 
                         <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password"
-                            required>
+                            inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" required>
 
                         <button type="button" class="password-toggle" onclick="togglePassword('password','eyeIcon')">
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
-                </div>
-
-                <div class="d-flex justify-content-between align-items-center mt-3">
-
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="remember" id="remember">
-
-                        <label class="form-check-label small" for="remember">
-                            Remember me
-                        </label>
-                    </div>
-
-                    <a href="#forgot-password" class="forgot-link">
-                        Forgot Password?
-                    </a>
-
                 </div>
 
                 <button type="submit" class="login-btn">
@@ -313,8 +305,7 @@
             </form>
 
             <div class="login-bottom">
-                Don't have an account?
-                <a href="{{ route('register') }}">Register Now</a>
+                Need help signing in? Contact your study center.
 
                 <div class="mt-3">
                     <a href="{{ route('home') }}">

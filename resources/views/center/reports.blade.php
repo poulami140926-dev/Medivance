@@ -1,11 +1,32 @@
-@extends('layouts.center')
+@extends($reportLayout)
 
-@section('title', 'Datewise Expense & Income Report | Medivance Center Panel')
-@section('breadcrumb', 'REPORT')
+@section('title', 'Datewise Expense & Income Report | Medivance '.($isAdminReport ? 'Admin' : 'Center').' Panel')
+@section('breadcrumb', $isAdminReport ? 'REPORTS' : 'REPORT')
 @section('page_title', 'Datewise Income & Expense Report')
 
+@if ($isAdminReport)
+  @push('styles')
+  <style>
+    .center-card { background: #fff; border: 1px solid #e8edf3; border-radius: 11px; }
+    .center-label { display: block; margin-bottom: 6px; color: #64748b; font-size: 11px; font-weight: 600; }
+    .center-input { width: 100%; border: 1px solid #e2e8f0; border-radius: 9px; background: #f8fafc; padding: 9px 11px; font-size: 12px; outline: none; }
+    .center-input:focus { border-color: #0b2347; background: #fff; }
+  </style>
+  @endpush
+@endif
+
 @section('content')
-  <!-- Top Financial Summary Strip -->
+  @if ($errors->any())
+    <div role="alert" class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
+      <p class="font-bold">Please check the report filters:</p>
+      <ul class="mt-1 list-inside list-disc">
+        @foreach ($errors->all() as $error)
+          <li>{{ $error }}</li>
+        @endforeach
+      </ul>
+    </div>
+  @endif
+
   <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
     <div class="center-card p-5">
       <div class="flex items-center justify-between">
@@ -14,10 +35,10 @@
           <i class="bi bi-arrow-down-left-circle-fill text-base"></i>
         </span>
       </div>
-      <h3 class="mt-2.5 text-2xl font-extrabold text-emerald-600">₹12,64,000</h3>
+      <h3 class="mt-2.5 text-2xl font-extrabold text-emerald-600">₹{{ number_format($totalIncome) }}</h3>
       <div class="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold">
-        <span class="rounded-md bg-blue-50 px-2 py-0.5 text-blue-700">Admission: ₹2,16,000</span>
-        <span class="rounded-md bg-emerald-50 px-2 py-0.5 text-emerald-700">Course Fee: ₹10,48,000</span>
+        <span class="rounded-md bg-blue-50 px-2 py-0.5 text-blue-700">Admission: ₹{{ number_format($admissionIncome) }}</span>
+        <span class="rounded-md bg-emerald-50 px-2 py-0.5 text-emerald-700">Course Fee: ₹{{ number_format($courseIncome) }}</span>
       </div>
     </div>
 
@@ -28,8 +49,8 @@
           <i class="bi bi-arrow-up-right-circle-fill text-base"></i>
         </span>
       </div>
-      <h3 class="mt-2.5 text-2xl font-extrabold text-rose-600">₹2,84,500</h3>
-      <p class="mt-2 text-[11px] text-slate-400">Rent, faculty payouts, utilities &amp; print</p>
+      <h3 class="mt-2.5 text-2xl font-extrabold text-rose-600">₹{{ number_format($totalExpenses) }}</h3>
+      <p class="mt-2 text-[11px] text-slate-400">Expenses recorded during this period</p>
     </div>
 
     <div class="center-card border-navy/15 bg-gradient-to-br from-[#0b2347] to-[#133569] p-5 text-white">
@@ -39,8 +60,8 @@
           <i class="bi bi-wallet2 text-base"></i>
         </span>
       </div>
-      <h3 class="mt-2.5 text-2xl font-extrabold text-gold">+₹9,79,500</h3>
-      <p class="mt-2 text-[11px] text-slate-300">77.5% net operating margin</p>
+      <h3 class="mt-2.5 text-2xl font-extrabold text-gold">{{ $netSurplus >= 0 ? '+' : '−' }}₹{{ number_format(abs($netSurplus)) }}</h3>
+      <p class="mt-2 text-[11px] text-slate-300">{{ number_format($netMargin, 1) }}% net operating margin</p>
     </div>
 
     <div class="center-card p-5">
@@ -50,53 +71,67 @@
           <i class="bi bi-calendar-range text-base"></i>
         </span>
       </div>
-      <h3 class="mt-2.5 text-lg font-extrabold text-navy">01 Dec – 10 Dec 2026</h3>
-      <p class="mt-2 text-[11px] text-slate-400">Showing datewise cashflow ledger</p>
+      <h3 class="mt-2.5 text-lg font-extrabold text-navy">
+        {{ \Illuminate\Support\Carbon::parse($dateFrom)->format('d M Y') }} – {{ \Illuminate\Support\Carbon::parse($dateTo)->format('d M Y') }}
+      </h3>
+      <p class="mt-2 text-[11px] text-slate-400">Datewise cashflow ledger</p>
     </div>
   </section>
 
-  <!-- Filter Bar & View Switcher -->
   <section class="center-card no-print mt-6 p-5">
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
-      <div>
-        <label class="center-label">From Date</label>
-        <input type="date" id="repDateFrom" value="2026-12-01" class="center-input py-2 text-xs">
+    <form method="GET" action="{{ route($reportRoute) }}">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 {{ $isAdminReport ? 'xl:grid-cols-7' : 'xl:grid-cols-6' }}">
+        <div>
+          <label for="repDateFrom" class="center-label">From Date</label>
+          <input type="date" id="repDateFrom" name="date_from" value="{{ old('date_from', $dateFrom) }}" max="{{ now()->toDateString() }}" class="center-input py-2 text-xs">
+        </div>
+        <div>
+          <label for="repDateTo" class="center-label">To Date</label>
+          <input type="date" id="repDateTo" name="date_to" value="{{ old('date_to', $dateTo) }}" max="{{ now()->toDateString() }}" class="center-input py-2 text-xs">
+        </div>
+        @if ($isAdminReport)
+          <div>
+            <label for="reportCenterFilter" class="center-label">Study Center</label>
+            <select id="reportCenterFilter" name="center_id" class="center-input py-2 text-xs">
+              <option value="">All Centers</option>
+              @foreach ($centers as $center)
+                <option value="{{ $center->id }}" @selected((string) $selectedCenterId === (string) $center->id)>{{ $center->name }} ({{ $center->code }})</option>
+              @endforeach
+            </select>
+          </div>
+        @endif
+        <div>
+          <label for="repTypeFilter" class="center-label">Entry Type</label>
+          <select id="repTypeFilter" name="type" onchange="filterReportRows()" class="center-input py-2 text-xs">
+            <option value="all" @selected($type === 'all')>All (Income &amp; Expense)</option>
+            <option value="income" @selected($type === 'income')>Income Only</option>
+            <option value="admission" @selected($type === 'admission')>Admission Fee</option>
+            <option value="course" @selected($type === 'course')>Course Fee</option>
+            <option value="combined" @selected($type === 'combined')>Admission + Course Fee</option>
+            <option value="expense" @selected($type === 'expense')>Expense Only</option>
+          </select>
+        </div>
+        <div>
+          <label for="repSearch" class="center-label">Search Student / Vendor</label>
+          <input type="text" id="repSearch" name="search" value="{{ $search }}" oninput="filterReportRows()" placeholder="Name, course, voucher..." class="center-input py-2 text-xs">
+        </div>
+        <div class="flex items-end gap-2 xl:col-span-2">
+          <button type="submit"
+            class="flex-1 rounded-xl bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-950">
+            <i class="bi bi-funnel mr-1"></i> Apply Filter
+          </button>
+          <button type="button" onclick="window.print()"
+            class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-navy hover:bg-slate-50">
+            <i class="bi bi-printer mr-1"></i> Print
+          </button>
+          <button type="submit" name="export" value="csv"
+            class="rounded-xl bg-gold px-3.5 py-2.5 text-xs font-bold text-navy hover:bg-yellow-400">
+            <i class="bi bi-download mr-1"></i> Export
+          </button>
+        </div>
       </div>
-      <div>
-        <label class="center-label">To Date</label>
-        <input type="date" id="repDateTo" value="2026-12-10" class="center-input py-2 text-xs">
-      </div>
-      <div>
-        <label class="center-label">Entry Type</label>
-        <select id="repTypeFilter" onchange="filterReportRows()" class="center-input py-2 text-xs">
-          <option value="all">All (Income &amp; Expense)</option>
-          <option value="income">Income Only (Admission / Course Fee)</option>
-          <option value="admission">Admission Fee Only</option>
-          <option value="course">Course Fee Only</option>
-          <option value="expense">Expense Only</option>
-        </select>
-      </div>
-      <div>
-        <label class="center-label">Search Student / Vendor</label>
-        <input type="text" id="repSearch" oninput="filterReportRows()" placeholder="Name, course, voucher..." class="center-input py-2 text-xs">
-      </div>
-      <div class="flex items-end gap-2 xl:col-span-2">
-        <button type="button" onclick="showCenterToast('Report filters applied for 01–10 Dec 2026')"
-          class="flex-1 rounded-xl bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-950">
-          <i class="bi bi-funnel mr-1"></i> Apply Filter
-        </button>
-        <button type="button" onclick="window.print()"
-          class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-navy hover:bg-slate-50">
-          <i class="bi bi-printer mr-1"></i> Print
-        </button>
-        <button type="button" onclick="showCenterToast('Demo: Exporting Datewise Report CSV')"
-          class="rounded-xl bg-gold px-3.5 py-2.5 text-xs font-bold text-navy hover:bg-yellow-400">
-          <i class="bi bi-download mr-1"></i> Export
-        </button>
-      </div>
-    </div>
+    </form>
 
-    <!-- Toggle: Detailed Datewise Ledger vs Datewise Daily Summary -->
     <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
       <div class="inline-flex rounded-xl bg-slate-100 p-1">
         <button type="button" id="tabDetailedBtn" onclick="switchReportTab('detailed')"
@@ -110,34 +145,31 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-4 text-[11px]">
-        <span class="inline-flex items-center gap-1.5 font-semibold text-blue-700">
-          <span class="h-2 w-2 rounded-full bg-blue-600"></span> Admission Fee
-        </span>
-        <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-          <span class="h-2 w-2 rounded-full bg-emerald-600"></span> Course Fee
-        </span>
-        <span class="inline-flex items-center gap-1.5 font-semibold text-rose-600">
-          <span class="h-2 w-2 rounded-full bg-rose-600"></span> Center Expense
-        </span>
+        <span class="inline-flex items-center gap-1.5 font-semibold text-blue-700"><span class="h-2 w-2 rounded-full bg-blue-600"></span> Admission Fee</span>
+        <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700"><span class="h-2 w-2 rounded-full bg-emerald-600"></span> Course Fee</span>
+        <span class="inline-flex items-center gap-1.5 font-semibold text-amber-700"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Combined Fee</span>
+        <span class="inline-flex items-center gap-1.5 font-semibold text-rose-600"><span class="h-2 w-2 rounded-full bg-rose-600"></span> Center Expense</span>
       </div>
     </div>
   </section>
 
-  <!-- VIEW 1: DATEWISE DETAILED LEDGER -->
   <section id="reportDetailedPanel" class="center-card mt-6 overflow-hidden">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
       <div>
         <h3 class="text-base font-bold text-navy">Datewise Expense &amp; Fee Income Statement</h3>
-        <p class="mt-0.5 text-xs text-slate-400">Itemized datewise transactions for Admission Fees, Course Fees, and Center Expenses</p>
+        <p class="mt-0.5 text-xs text-slate-400">Itemized receipts and center expenses for the selected period</p>
       </div>
-      <span class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">12 Recent Entries</span>
+      <span class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">{{ $entries->count() }} entries</span>
     </div>
 
     <div class="overflow-x-auto">
-      <table class="w-full min-w-[880px] text-left">
+      <table class="w-full min-w-[{{ $isAdminReport ? '1040px' : '880px' }}] text-left">
         <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-400">
           <tr>
             <th class="px-5 py-3.5">Date &amp; Ref No.</th>
+            @if ($isAdminReport)
+              <th class="px-4 py-3.5">Center</th>
+            @endif
             <th class="px-4 py-3.5">Particulars (Student / Vendor)</th>
             <th class="px-4 py-3.5">Head / Type</th>
             <th class="px-4 py-3.5">Course / Category</th>
@@ -147,74 +179,70 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100 text-xs">
-          @php
-            $ledger = [
-              ['10 Dec 2026', 'RCP-8841', 'Ananya Chatterjee', 'Admission Fee (New Registration)', 'admission', 'Admission Fee', 'NEET Target', 'UPI / QR', 5000, 0],
-              ['10 Dec 2026', 'RCP-8840', 'Ananya Chatterjee', 'Course Fee · 1st Installment', 'course', 'Course Fee', 'NEET Target', 'UPI / QR', 30000, 0],
-              ['10 Dec 2026', 'RCP-8839', 'Rohan Sen', 'Course Fee · Lump Sum', 'course', 'Course Fee', 'JEE Achiever', 'Bank / NEFT', 55000, 0],
-              ['10 Dec 2026', 'RCP-8838', 'Rohan Sen', 'Admission Fee (New Registration)', 'admission', 'Admission Fee', 'JEE Achiever', 'Cash', 5000, 0],
-              ['10 Dec 2026', 'VCH-108', 'Print House Arambagh', 'NEET Test Series Booklet Printing', 'expense', 'Expense', 'Study Material & Printing', 'UPI / QR', 0, 12500],
-              ['10 Dec 2026', 'VCH-107', 'WBSEDCL', 'Electricity Bill (Main Wing)', 'expense', 'Expense', 'Electricity & Internet', 'Bank Transfer', 0, 4900],
-              ['10 Dec 2026', 'VCH-106', 'Saha Stationers', 'Whiteboard Markers & Paper', 'expense', 'Expense', 'Office Stationery', 'Cash', 0, 2000],
-              ['09 Dec 2026', 'RCP-8837', 'Sritama Roy', 'Course Fee · Annual Plan', 'course', 'Course Fee', 'Foundation (Class IX)', 'UPI / QR', 12000, 0],
-              ['09 Dec 2026', 'VCH-105', 'Dr. A. Sen', 'Guest Biology Seminar Honorarium', 'expense', 'Expense', 'Faculty Honorarium', 'Bank Transfer', 0, 16000],
-              ['08 Dec 2026', 'RCP-8836', 'Subhamay Mondal', 'Course Fee · 1st Installment', 'course', 'Course Fee', 'NEET Repeater', 'Card / POS', 40000, 0],
-              ['08 Dec 2026', 'RCP-8835', 'Ishita Mukherjee', 'Admission Fee (New Registration)', 'admission', 'Admission Fee', 'Board Excellence', 'Cash', 3000, 0],
-              ['08 Dec 2026', 'VCH-104', 'Pixel Graphics', 'Hooghly Admission Banners & Flex', 'expense', 'Expense', 'Marketing & Banners', 'UPI / QR', 0, 14500],
-            ];
-          @endphp
-
-          @foreach ($ledger as [$date, $ref, $party, $desc, $kind, $badge, $cat, $mode, $inc, $exp])
+          @forelse ($entries as $entry)
             <tr class="report-row hover:bg-slate-50/70"
-              data-kind="{{ $kind }}"
-              data-search="{{ strtolower($date . ' ' . $ref . ' ' . $party . ' ' . $desc . ' ' . $cat) }}">
+              data-kind="{{ $entry['kind'] }}"
+              data-search="{{ strtolower($entry['date_label'].' '.$entry['center'].' '.$entry['reference'].' '.$entry['party'].' '.$entry['description'].' '.$entry['category']) }}"
+              data-income="{{ $entry['income'] }}"
+              data-expense="{{ $entry['expense'] }}">
               <td class="px-5 py-3.5">
-                <p class="font-bold text-navy">{{ $date }}</p>
-                <p class="text-[10px] font-semibold text-slate-400">{{ $ref }}</p>
+                <p class="font-bold text-navy">{{ $entry['date_label'] }}</p>
+                <p class="text-[10px] font-semibold text-slate-400">{{ $entry['reference'] }}</p>
+              </td>
+              @if ($isAdminReport)
+                <td class="px-4 py-3.5">
+                  <p class="font-semibold text-slate-700">{{ $entry['center'] }}</p>
+                </td>
+              @endif
+              <td class="px-4 py-3.5">
+                <p class="font-bold text-slate-800">{{ $entry['party'] }}</p>
+                <p class="text-[10px] text-slate-400">{{ $entry['description'] }}</p>
               </td>
               <td class="px-4 py-3.5">
-                <p class="font-bold text-slate-800">{{ $party }}</p>
-                <p class="text-[10px] text-slate-400">{{ $desc }}</p>
+                <span class="rounded-full px-2.5 py-1 text-[10px] font-bold
+                  {{ $entry['kind'] === 'admission' ? 'bg-blue-50 text-blue-700' : '' }}
+                  {{ $entry['kind'] === 'course' ? 'bg-emerald-50 text-emerald-700' : '' }}
+                  {{ $entry['kind'] === 'combined' ? 'bg-amber-50 text-amber-700' : '' }}
+                  {{ $entry['kind'] === 'expense' ? 'bg-rose-50 text-rose-600' : '' }}">
+                  {{ $entry['badge'] }}
+                </span>
               </td>
-              <td class="px-4 py-3.5">
-                @if ($kind === 'admission')
-                  <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold text-blue-700">{{ $badge }}</span>
-                @elseif ($kind === 'course')
-                  <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">{{ $badge }}</span>
-                @else
-                  <span class="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-bold text-rose-600">{{ $badge }}</span>
-                @endif
+              <td class="px-4 py-3.5 font-medium text-slate-700">{{ $entry['category'] }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ $entry['mode'] }}</td>
+              <td class="px-4 py-3.5 text-right font-extrabold {{ $entry['income'] > 0 ? 'text-emerald-600' : 'text-slate-300' }}">
+                {{ $entry['income'] > 0 ? '+₹'.number_format($entry['income']) : '—' }}
               </td>
-              <td class="px-4 py-3.5 font-medium text-slate-700">{{ $cat }}</td>
-              <td class="px-4 py-3.5 text-slate-500">{{ $mode }}</td>
-              <td class="px-4 py-3.5 text-right font-extrabold {{ $inc > 0 ? 'text-emerald-600' : 'text-slate-300' }}">
-                {{ $inc > 0 ? '+₹' . number_format($inc) : '—' }}
-              </td>
-              <td class="px-5 py-3.5 text-right font-extrabold {{ $exp > 0 ? 'text-rose-600' : 'text-slate-300' }}">
-                {{ $exp > 0 ? '-₹' . number_format($exp) : '—' }}
+              <td class="px-5 py-3.5 text-right font-extrabold {{ $entry['expense'] > 0 ? 'text-rose-600' : 'text-slate-300' }}">
+                {{ $entry['expense'] > 0 ? '-₹'.number_format($entry['expense']) : '—' }}
               </td>
             </tr>
-          @endforeach
+          @empty
+            <tr>
+              <td colspan="{{ $isAdminReport ? 8 : 7 }}" class="px-5 py-10 text-center text-slate-500">No income or expenses were recorded for this period.</td>
+            </tr>
+          @endforelse
+          <tr id="filteredReportEmpty" class="hidden">
+            <td colspan="{{ $isAdminReport ? 8 : 7 }}" class="px-5 py-10 text-center text-slate-500">No entries match the selected type and search.</td>
+          </tr>
         </tbody>
         <tfoot class="border-t-2 border-slate-200 bg-slate-50 text-xs font-extrabold text-navy">
           <tr>
-            <td colspan="5" class="px-5 py-3.5 text-right uppercase tracking-wider text-slate-500">Shown Entries Subtotal</td>
-            <td class="px-4 py-3.5 text-right text-emerald-700">+₹1,50,000</td>
-            <td class="px-5 py-3.5 text-right text-rose-600">-₹49,900</td>
+            <td colspan="{{ $isAdminReport ? 6 : 5 }}" class="px-5 py-3.5 text-right uppercase tracking-wider text-slate-500">Shown Entries Subtotal</td>
+            <td id="ledgerIncomeTotal" class="px-4 py-3.5 text-right text-emerald-700">+₹{{ number_format($entries->sum('income')) }}</td>
+            <td id="ledgerExpenseTotal" class="px-5 py-3.5 text-right text-rose-600">-₹{{ number_format($entries->sum('expense')) }}</td>
           </tr>
         </tfoot>
       </table>
     </div>
   </section>
 
-  <!-- VIEW 2: DATEWISE DAILY SUMMARY -->
   <section id="reportSummaryPanel" class="center-card mt-6 hidden overflow-hidden">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
       <div>
         <h3 class="text-base font-bold text-navy">Datewise Daily Net Summary</h3>
-        <p class="mt-0.5 text-xs text-slate-400">Day-by-day totals splitting Admission Fee Income, Course Fee Income, and Center Expenses</p>
+        <p class="mt-0.5 text-xs text-slate-400">Daily admission/course fee income, expenses, and net balance</p>
       </div>
-      <span class="rounded-full bg-navy/5 px-3 py-1 text-[11px] font-bold text-navy">10 Days Breakdown</span>
+      <span class="rounded-full bg-navy/5 px-3 py-1 text-[11px] font-bold text-navy">{{ $dailyRows->count() }} transaction days</span>
     </div>
 
     <div class="overflow-x-auto">
@@ -230,41 +258,31 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100 text-xs">
-          @php
-            $dailyRows = [
-              ['10 Dec 2026', 32000, 124000, 19400],
-              ['09 Dec 2026', 18000, 103000, 16000],
-              ['08 Dec 2026', 25000, 123000, 24500],
-              ['07 Dec 2026', 10000, 61500, 9800],
-              ['06 Dec 2026', 28000, 106000, 28000],
-              ['05 Dec 2026', 15000, 74000, 12200],
-              ['04 Dec 2026', 22000, 90000, 18500],
-            ];
-          @endphp
-
-          @foreach ($dailyRows as [$dDate, $adm, $crs, $exp])
-            @php
-              $totInc = $adm + $crs;
-              $net = $totInc - $exp;
-            @endphp
+          @forelse ($dailyRows as $day)
             <tr class="hover:bg-slate-50/70">
-              <td class="px-5 py-3.5 font-bold text-navy">{{ $dDate }}</td>
-              <td class="px-4 py-3.5 text-right font-semibold text-blue-700">₹{{ number_format($adm) }}</td>
-              <td class="px-4 py-3.5 text-right font-semibold text-emerald-700">₹{{ number_format($crs) }}</td>
-              <td class="px-4 py-3.5 text-right font-extrabold text-emerald-600">+₹{{ number_format($totInc) }}</td>
-              <td class="px-4 py-3.5 text-right font-extrabold text-rose-600">-₹{{ number_format($exp) }}</td>
-              <td class="px-5 py-3.5 text-right font-extrabold text-navy">+₹{{ number_format($net) }}</td>
+              <td class="px-5 py-3.5 font-bold text-navy">{{ $day['date_label'] }}</td>
+              <td class="px-4 py-3.5 text-right font-semibold text-blue-700">₹{{ number_format($day['admission_income']) }}</td>
+              <td class="px-4 py-3.5 text-right font-semibold text-emerald-700">₹{{ number_format($day['course_income']) }}</td>
+              <td class="px-4 py-3.5 text-right font-extrabold text-emerald-600">+₹{{ number_format($day['income']) }}</td>
+              <td class="px-4 py-3.5 text-right font-extrabold text-rose-600">-₹{{ number_format($day['expense']) }}</td>
+              <td class="px-5 py-3.5 text-right font-extrabold {{ $day['net'] >= 0 ? 'text-navy' : 'text-rose-600' }}">
+                {{ $day['net'] >= 0 ? '+' : '−' }}₹{{ number_format(abs($day['net'])) }}
+              </td>
             </tr>
-          @endforeach
+          @empty
+            <tr>
+              <td colspan="6" class="px-5 py-10 text-center text-slate-500">No daily totals are available for this period.</td>
+            </tr>
+          @endforelse
         </tbody>
         <tfoot class="border-t-2 border-slate-200 bg-slate-50 text-xs font-extrabold text-navy">
           <tr>
-            <td class="px-5 py-3.5">7-Day Total</td>
-            <td class="px-4 py-3.5 text-right text-blue-700">₹1,50,000</td>
-            <td class="px-4 py-3.5 text-right text-emerald-700">₹6,81,500</td>
-            <td class="px-4 py-3.5 text-right text-emerald-600">+₹8,31,500</td>
-            <td class="px-4 py-3.5 text-right text-rose-600">-₹1,28,400</td>
-            <td class="px-5 py-3.5 text-right text-navy">+₹7,03,100</td>
+            <td class="px-5 py-3.5">Period Total</td>
+            <td class="px-4 py-3.5 text-right text-blue-700">₹{{ number_format($admissionIncomeTotal) }}</td>
+            <td class="px-4 py-3.5 text-right text-emerald-700">₹{{ number_format($courseIncomeTotal) }}</td>
+            <td class="px-4 py-3.5 text-right text-emerald-600">+₹{{ number_format($incomeTotal) }}</td>
+            <td class="px-4 py-3.5 text-right text-rose-600">-₹{{ number_format($expenseTotal) }}</td>
+            <td class="px-5 py-3.5 text-right {{ $netTotal >= 0 ? 'text-navy' : 'text-rose-600' }}">{{ $netTotal >= 0 ? '+' : '−' }}₹{{ number_format(abs($netTotal)) }}</td>
           </tr>
         </tfoot>
       </table>
@@ -279,33 +297,46 @@
     const summary = document.getElementById('reportSummaryPanel');
     const btnDet = document.getElementById('tabDetailedBtn');
     const btnSum = document.getElementById('tabSummaryBtn');
+    const detailedSelected = tab === 'detailed';
 
-    if (tab === 'detailed') {
-      detailed.classList.remove('hidden');
-      summary.classList.add('hidden');
-      btnDet.className = 'rounded-lg bg-white px-4 py-1.5 text-xs font-bold text-navy shadow-sm';
-      btnSum.className = 'rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy';
-    } else {
-      detailed.classList.add('hidden');
-      summary.classList.remove('hidden');
-      btnSum.className = 'rounded-lg bg-white px-4 py-1.5 text-xs font-bold text-navy shadow-sm';
-      btnDet.className = 'rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy';
-    }
+    detailed.classList.toggle('hidden', !detailedSelected);
+    summary.classList.toggle('hidden', detailedSelected);
+    btnDet.className = detailedSelected
+      ? 'rounded-lg bg-white px-4 py-1.5 text-xs font-bold text-navy shadow-sm'
+      : 'rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy';
+    btnSum.className = detailedSelected
+      ? 'rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy'
+      : 'rounded-lg bg-white px-4 py-1.5 text-xs font-bold text-navy shadow-sm';
   }
 
   function filterReportRows() {
     const type = document.getElementById('repTypeFilter').value;
-    const q = document.getElementById('repSearch').value.trim().toLowerCase();
+    const query = document.getElementById('repSearch').value.trim().toLowerCase();
+    let income = 0;
+    let expense = 0;
+    let visibleRows = 0;
 
     document.querySelectorAll('.report-row').forEach(row => {
       const kind = row.dataset.kind;
-      let typeMatch = true;
-      if (type === 'income') typeMatch = (kind === 'admission' || kind === 'course');
-      else if (type !== 'all') typeMatch = (kind === type);
+      const typeMatch = type === 'all'
+        || (type === 'income' && ['admission', 'course', 'combined'].includes(kind))
+        || kind === type;
+      const searchMatch = !query || row.dataset.search.includes(query);
+      const visible = typeMatch && searchMatch;
 
-      const qMatch = !q || row.dataset.search.includes(q);
-      row.style.display = (typeMatch && qMatch) ? '' : 'none';
+      row.style.display = visible ? '' : 'none';
+      if (visible) {
+        visibleRows++;
+        income += Number(row.dataset.income);
+        expense += Number(row.dataset.expense);
+      }
     });
+
+    document.getElementById('filteredReportEmpty').classList.toggle('hidden', visibleRows > 0);
+    document.getElementById('ledgerIncomeTotal').textContent = `+₹${new Intl.NumberFormat('en-IN').format(income)}`;
+    document.getElementById('ledgerExpenseTotal').textContent = `-₹${new Intl.NumberFormat('en-IN').format(expense)}`;
   }
+
+  filterReportRows();
 </script>
 @endpush

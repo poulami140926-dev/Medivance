@@ -2,14 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Student extends Model
+class Student extends Authenticatable
 {
     protected $fillable = [
         'study_center_id',
         'course_id',
+        'batch_id',
+        'password',
         'student_code',
         'receipt_code',
         'student_name',
@@ -57,6 +60,7 @@ class Student extends Model
             'date_of_birth' => 'date',
             'admission_date' => 'date',
             'student_identifier' => 'encrypted',
+            'password' => 'hashed',
             'discount_amount' => 'integer',
             'course_fee' => 'integer',
             'admission_fee' => 'integer',
@@ -66,6 +70,8 @@ class Student extends Model
         ];
     }
 
+    protected $hidden = ['password'];
+
     public function studyCenter(): BelongsTo
     {
         return $this->belongsTo(StudyCenter::class);
@@ -74,5 +80,20 @@ class Student extends Model
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
+    }
+
+    public function batch(): BelongsTo
+    {
+        return $this->belongsTo(CenterBatch::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(StudentInvoice::class);
+    }
+
+    public function receipts(): HasMany
+    {
+        return $this->hasMany(StudentReceipt::class);
     }
 }

@@ -41,24 +41,30 @@
       class="center-nav-item {{ request()->routeIs('center.register') ? 'active' : '' }}">
       <i class="bi bi-person-plus-fill text-[15px]"></i>
       <span>Student Register</span>
-      <span class="ml-auto rounded-full {{ request()->routeIs('center.register') ? 'bg-navy text-gold' : 'bg-gold/20 text-gold' }} px-2 py-0.5 text-[9.5px] font-bold">
-        Step Form
-      </span>
+    </a>
+
+    <a href="{{ route('center.admissions.create') }}"
+      class="center-nav-item {{ request()->routeIs('center.admissions.*') ? 'active' : '' }}">
+      <i class="bi bi-journal-plus text-[15px]"></i>
+      <span>Add Admission</span>
     </a>
 
     <a href="{{ route('center.students') }}"
       class="center-nav-item {{ request()->routeIs('center.students') ? 'active' : '' }}">
       <i class="bi bi-people-fill text-[15px]"></i>
       <span>Students Directory</span>
-      <span class="ml-auto rounded-full {{ request()->routeIs('center.students') ? 'bg-navy/15 text-navy' : 'bg-white/10 text-slate-300' }} px-2 py-0.5 text-[10px] font-semibold">
-        486
-      </span>
     </a>
 
     <a href="{{ route('center.courses') }}"
       class="center-nav-item {{ request()->routeIs('center.courses') ? 'active' : '' }}">
       <i class="bi bi-journal-bookmark-fill text-[15px]"></i>
       <span>Course List</span>
+    </a>
+
+    <a href="{{ route('center.batches') }}"
+      class="center-nav-item {{ request()->routeIs('center.batches*') ? 'active' : '' }}">
+      <i class="bi bi-calendar2-week-fill text-[15px]"></i>
+      <span>Batches</span>
     </a>
 
     <p class="px-3 pb-1.5 pt-5 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">

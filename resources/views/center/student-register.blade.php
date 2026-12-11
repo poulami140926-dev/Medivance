@@ -1,8 +1,8 @@
 @extends('layouts.center')
 
-@section('title', 'Student Registration | Medivance Center Panel')
-@section('breadcrumb', 'STUDENT REGISTER')
-@section('page_title', 'Student Admission & Registration')
+@section('title', $isAdmission ? 'Add Admission | Medivance Center Panel' : 'Student Registration | Medivance Center Panel')
+@section('breadcrumb', $isAdmission ? 'ADD ADMISSION' : 'STUDENT REGISTER')
+@section('page_title', $isAdmission ? 'Add Student Admission' : 'Student Admission & Registration')
 
 @push('styles')
 <style>
@@ -31,8 +31,8 @@
           <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
           Admission Session 2026–27
         </span>
-        <h2 class="mt-2 text-lg font-extrabold text-navy sm:text-xl">New Student Registration Wizard</h2>
-        <p class="mt-0.5 text-xs text-slate-500">Complete the 4-step admission form to enroll a student and generate an admission fee receipt.</p>
+        <h2 class="mt-2 text-lg font-extrabold text-navy sm:text-xl">{{ $isAdmission ? 'New Admission for Existing Student' : 'New Student Registration Wizard' }}</h2>
+        <p class="mt-0.5 text-xs text-slate-500">{{ $isAdmission ? 'Choose a student, then complete their course and payment details.' : 'Complete the 4-step admission form to enroll a student and generate an invoice.' }}</p>
       </div>
       <div class="flex items-center gap-2 self-start rounded-xl bg-slate-50 px-3.5 py-2 text-xs font-semibold text-navy sm:self-center">
         <span>Progress:</span>
@@ -49,7 +49,7 @@
         </span>
         <div class="min-w-0">
           <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Step 01</p>
-          <p class="truncate text-xs font-bold text-navy">Personal &amp; Guardian</p>
+          <p class="truncate text-xs font-bold text-navy">{{ $isAdmission ? 'Select Student' : 'Personal & Guardian' }}</p>
         </div>
       </button>
 
@@ -95,7 +95,7 @@
 
   <!-- Main Grid: Form Wizard + Live Admission Summary -->
   <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
-    <form id="studentWizardForm" method="POST" action="{{ route('center.register.store') }}" enctype="multipart/form-data" class="xl:col-span-8">
+    <form id="studentWizardForm" method="POST" action="{{ $isAdmission ? route('center.admissions.store') : route('center.register.store') }}" enctype="multipart/form-data" class="xl:col-span-8">
       @csrf
 
       @if (session('status'))
@@ -119,12 +119,31 @@
       <section data-step-panel="1" class="step-panel center-card p-5 sm:p-7">
         <div class="mb-6 flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <h3 class="text-base font-extrabold text-navy">Step 1: Student &amp; Guardian Details</h3>
-            <p class="mt-0.5 text-xs text-slate-400">Basic identity, contact information, and parent/guardian details.</p>
+            <h3 class="text-base font-extrabold text-navy">{{ $isAdmission ? 'Step 1: Select Student' : 'Step 1: Student & Guardian Details' }}</h3>
+            <p class="mt-0.5 text-xs text-slate-400">{{ $isAdmission ? 'Choose the student who is enrolling in another course.' : 'Basic identity, contact information, and parent/guardian details.' }}</p>
           </div>
-          <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">Personal Info</span>
+          <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">{{ $isAdmission ? 'Student' : 'Personal Info' }}</span>
         </div>
 
+        @if ($isAdmission)
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label class="center-label">Select Student <span class="text-rose-500">*</span></label>
+              <select id="studentSelect" name="student_id" class="center-input" required onchange="syncSummary()">
+                <option value="">Choose a student</option>
+                @foreach ($students as $student)
+                  <option value="{{ $student->id }}" data-name="{{ $student->student_name }}" data-phone="{{ $student->student_phone }}"
+                    @selected((string) old('student_id') === (string) $student->id)>
+                    {{ $student->student_name }} · {{ $student->student_code }} · {{ $student->student_phone }}
+                  </option>
+                @endforeach
+              </select>
+              @if ($students->isEmpty())
+                <p class="mt-2 text-xs text-slate-500">There are no students at this center yet. <a class="font-semibold text-navy underline" href="{{ route('center.register') }}">Register a student first.</a></p>
+              @endif
+            </div>
+          </div>
+        @else
         <!-- Photo Upload & Basic Row -->
         <div class="mb-6 flex flex-col items-start gap-5 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center">
           <div id="photoPreviewBox"
@@ -231,11 +250,12 @@
             </div>
           </div>
         </div>
+        @endif
 
         <div class="mt-7 flex items-center justify-end border-t border-slate-100 pt-5">
           <button type="button" onclick="goToStep(2)"
             class="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-950">
-            Continue to Academic &amp; Course <i class="bi bi-arrow-right"></i>
+            {{ $isAdmission ? 'Continue to Course & Admission' : 'Continue to Academic & Course' }} <i class="bi bi-arrow-right"></i>
           </button>
         </div>
       </section>
@@ -364,13 +384,20 @@
         <!-- Batch & Scholarship -->
         <div class="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
           <div>
-            <label class="center-label">Preferred Batch Timing</label>
-            <select id="regBatch" name="preferred_batch" class="center-input" required onchange="syncSummary()">
-              <option @selected(old('preferred_batch', 'Morning Batch (07:30 AM – 10:30 AM)') === 'Morning Batch (07:30 AM – 10:30 AM)')>Morning Batch (07:30 AM – 10:30 AM)</option>
-              <option @selected(old('preferred_batch') === 'Afternoon Batch (02:00 PM – 05:00 PM)')>Afternoon Batch (02:00 PM – 05:00 PM)</option>
-              <option @selected(old('preferred_batch') === 'Evening Batch (05:30 PM – 08:30 PM)')>Evening Batch (05:30 PM – 08:30 PM)</option>
-              <option @selected(old('preferred_batch') === 'Weekend Batch (Sat & Sun)')>Weekend Batch (Sat &amp; Sun)</option>
+            <label class="center-label">Select Batch <span class="text-rose-500">*</span></label>
+            <select id="regBatch" name="batch_id" class="center-input" required onchange="syncSummary()">
+              <option value="">Choose an active batch</option>
+              @foreach ($batches as $batch)
+                <option value="{{ $batch->id }}" data-mode="{{ $batch->delivery_mode }}"
+                  @selected((string) old('batch_id') === (string) $batch->id)>
+                  {{ $batch->name }} · {{ \Carbon\Carbon::parse($batch->start_time)->format('g:i A') }}–{{ \Carbon\Carbon::parse($batch->end_time)->format('g:i A') }} · {{ $batch->batch_code }}
+                </option>
+              @endforeach
             </select>
+            <p class="mt-1.5 text-[10px] text-slate-400">
+              Batches are filtered by the selected learning mode.
+              <a href="{{ route('center.batches') }}" class="font-semibold text-navy underline">Manage batches</a>
+            </p>
           </div>
           <div>
             <label class="center-label">M-STAR Scholarship / Discount</label>
@@ -405,6 +432,7 @@
           <span class="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">KYC &amp; Fee</span>
         </div>
 
+        @unless ($isAdmission)
         <!-- Document Upload Slots -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           @foreach ([
@@ -422,6 +450,7 @@
             </label>
           @endforeach
         </div>
+        @endunless
 
         <!-- Fee & Payment Section -->
         <div class="mt-6 border-t border-slate-100 pt-5">
@@ -434,10 +463,9 @@
             </div>
             <div>
               <label class="center-label">Payment Plan</label>
-              <select id="regPayPlan" name="payment_plan" class="center-input" required onchange="syncSummary()">
+              <select id="regPayPlan" name="payment_plan" class="center-input" required onchange="handlePaymentPlanChange()">
                 <option value="Full Payment" @selected(old('payment_plan', 'Full Payment') === 'Full Payment')>Full Lump-Sum Payment</option>
-                <option value="2 Installments" @selected(old('payment_plan') === '2 Installments')>2 Installments Plan</option>
-                <option value="3 Installments" @selected(old('payment_plan') === '3 Installments')>3 Installments Plan</option>
+                <option value="Partial Payment" @selected(old('payment_plan') === 'Partial Payment')>Partial Payment</option>
               </select>
             </div>
             <div>
@@ -565,7 +593,7 @@
           </button>
           <button type="submit"
             class="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3 text-xs font-extrabold uppercase tracking-wide text-navy shadow-sm transition hover:bg-yellow-400">
-            <i class="bi bi-check-circle-fill text-sm"></i> Complete Student Registration
+            <i class="bi bi-check-circle-fill text-sm"></i> {{ $isAdmission ? 'Complete Admission' : 'Complete Student Registration' }}
           </button>
         </div>
       </section>
@@ -632,7 +660,7 @@
         <div class="mt-5 rounded-xl border border-blue-100 bg-blue-50/70 p-3.5 text-[11px] text-blue-900">
           <p class="font-bold"><i class="bi bi-info-circle-fill mr-1"></i> Counselor Note</p>
           <p class="mt-1 text-blue-800/80">
-            Student details and uploaded documents are saved securely for this center.
+            {{ $isAdmission ? 'The selected student record is reused. Course and payment details will be saved on a new invoice.' : 'Student details and uploaded documents are saved securely for this center.' }}
           </p>
         </div>
       </div>
@@ -649,16 +677,25 @@
         <h3 class="mt-3 text-lg font-extrabold text-navy">Admission Registered</h3>
         <p class="mt-1 text-xs text-slate-500">
           Student ID: <strong class="text-navy">{{ $registeredStudent?->student_code ?? '—' }}</strong>
-          · Receipt: <strong class="text-navy">{{ $registeredStudent?->receipt_code ?? '—' }}</strong>
+          · Invoice: <strong class="text-navy">{{ $registeredInvoice?->invoice_number ?? '—' }}</strong>
         </p>
       </div>
 
       <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
         <div class="flex justify-between py-1"><span class="text-slate-500">Student Name</span><strong class="text-navy">{{ $registeredStudent?->student_name ?? '—' }}</strong></div>
-        <div class="flex justify-between py-1"><span class="text-slate-500">Course &amp; Mode</span><strong class="text-navy">{{ $registeredStudent ? $registeredStudent->course_name . ' (' . $registeredStudent->learning_mode . ')' : '—' }}</strong></div>
-        <div class="flex justify-between py-1"><span class="text-slate-500">Paid Today (Admission + Fee)</span><strong class="text-emerald-600">{{ $registeredStudent ? '₹' . number_format($registeredStudent->paid_amount) : '—' }}</strong></div>
-        <div class="flex justify-between py-1"><span class="text-slate-500">Balance Due</span><strong class="text-rose-600">{{ $registeredStudent ? '₹' . number_format($registeredStudent->balance_amount) : '—' }}</strong></div>
+        <div class="flex justify-between py-1"><span class="text-slate-500">Course &amp; Mode</span><strong class="text-navy">{{ $registeredInvoice ? $registeredInvoice->course_name . ' (' . $registeredInvoice->learning_mode . ')' : '—' }}</strong></div>
+        <div class="flex justify-between py-1"><span class="text-slate-500">Paid Today (Admission + Fee)</span><strong class="text-emerald-600">{{ $registeredInvoice ? '₹' . number_format($registeredInvoice->paid_amount) : '—' }}</strong></div>
+        <div class="flex justify-between py-1"><span class="text-slate-500">Balance Due</span><strong class="text-rose-600">{{ $registeredInvoice ? '₹' . number_format($registeredInvoice->balance_amount) : '—' }}</strong></div>
       </div>
+
+      @if (session('generated_student_password'))
+        <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950">
+          <strong class="block text-sm">Student account sign-in</strong>
+          <div class="mt-2">Mobile: <strong>{{ $registeredStudent?->student_phone }}</strong></div>
+          <div>Password: <strong>{{ session('generated_student_password') }}</strong></div>
+          <p class="mb-0 mt-2">Share this temporary password with the student. It is shown only once.</p>
+        </div>
+      @endif
 
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="button" onclick="closeSuccessModal()"
@@ -669,10 +706,18 @@
           class="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white hover:bg-blue-950">
           View Datewise Report
         </a>
-        <button type="button" onclick="window.print()"
-          class="rounded-xl bg-gold px-4 py-2 text-xs font-bold text-navy hover:bg-yellow-400">
-          <i class="bi bi-printer mr-1"></i> Print Receipt
-        </button>
+        @if ($registeredInvoice)
+          <a href="{{ route('center.invoices.show', $registeredInvoice) }}"
+            class="rounded-xl bg-gold px-4 py-2 text-xs font-bold text-navy hover:bg-yellow-400">
+            <i class="bi bi-eye mr-1"></i> View Invoice PDF
+          </a>
+        @endif
+        @if ($registeredReceipt)
+          <a href="{{ route('center.receipts.show', $registeredReceipt) }}" target="_blank" rel="noopener"
+            class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">
+            <i class="bi bi-receipt mr-1"></i> View Payment Receipt
+          </a>
+        @endif
       </div>
     </div>
   </div>
@@ -769,6 +814,19 @@
       radio.closest('.course-pick').style.display = available ? '' : 'none';
     });
 
+    const batchSelect = document.getElementById('regBatch');
+    const batchOptions = [...batchSelect.querySelectorAll('option[data-mode]')];
+    batchOptions.forEach(option => {
+      const available = option.dataset.mode === 'Both'
+        || (isOnline && option.dataset.mode === 'Online')
+        || (!isOnline && option.dataset.mode === 'Offline');
+      option.disabled = !available;
+      option.hidden = !available;
+    });
+    if (batchSelect.selectedOptions[0]?.disabled) {
+      batchSelect.value = '';
+    }
+
     if (!courseRadios.some(radio => radio.checked && !radio.disabled)) {
       const firstAvailable = courseRadios.find(radio => !radio.disabled);
       if (firstAvailable) firstAvailable.checked = true;
@@ -785,13 +843,23 @@
     syncSummary();
   }
 
+  function handlePaymentPlanChange() {
+    const payingNow = document.getElementById('regPayingNow');
+    if (document.getElementById('regPayPlan').value === 'Partial Payment' && payingNow.readOnly) {
+      payingNow.value = '';
+    }
+    syncSummary();
+  }
+
   function syncSummary() {
-    const name = document.getElementById('regName').value.trim() || 'New Student';
-    const phone = document.getElementById('regPhone').value.trim() || 'Not entered';
-    const guardian = document.getElementById('regGuardian').value.trim() || 'Not entered';
-    const dob = document.getElementById('regDob').value || '—';
-    const gender = document.getElementById('regGender').value || '—';
-    const city = document.getElementById('regCity').value.trim() || '—';
+    const fieldValue = (id, fallback = '—') => document.getElementById(id)?.value?.trim() || fallback;
+    const selectedStudent = document.getElementById('studentSelect')?.selectedOptions[0];
+    const name = fieldValue('regName', selectedStudent?.dataset.name || 'New Student');
+    const phone = fieldValue('regPhone', selectedStudent?.dataset.phone || 'Not entered');
+    const guardian = fieldValue('regGuardian', @js($isAdmission ? 'Existing student record' : 'Not entered'));
+    const dob = fieldValue('regDob', @js($isAdmission ? 'On file' : '—'));
+    const gender = fieldValue('regGender');
+    const city = fieldValue('regCity');
 
     const mode = document.querySelector('input[name="learning_mode"]:checked')?.value || 'Offline Classroom';
     const isOnline = mode === 'Online Live';
@@ -802,11 +870,19 @@
     const admFee = Number(document.getElementById('regAdmissionFee').value || 0);
     const discount = Number(document.getElementById('regDiscount').value || 0);
     const netTotal = Math.max(0, courseFee + admFee - discount);
-    const payingNow = Math.max(0, Number(document.getElementById('regPayingNow').value || 0));
-    document.getElementById('regPayingNow').max = netTotal;
+    const payPlan = document.getElementById('regPayPlan').value;
+    const payingNowInput = document.getElementById('regPayingNow');
+    payingNowInput.readOnly = payPlan === 'Full Payment';
+    payingNowInput.min = payPlan === 'Full Payment' ? 0 : 1;
+    payingNowInput.max = netTotal;
+    payingNowInput.classList.toggle('cursor-not-allowed', payingNowInput.readOnly);
+    payingNowInput.classList.toggle('bg-slate-50', payingNowInput.readOnly);
+    if (payingNowInput.readOnly) {
+      payingNowInput.value = netTotal;
+    }
+    const payingNow = Math.max(0, Number(payingNowInput.value || 0));
     const balance = Math.max(0, netTotal - payingNow);
 
-    const payPlan = document.getElementById('regPayPlan').value;
     const payMode = document.querySelector('input[name="payment_mode"]:checked')?.value || 'UPI / QR';
 
     document.getElementById('sumStudentName').textContent = name;
@@ -830,7 +906,7 @@
     document.getElementById('revCourse').textContent = courseName;
     document.getElementById('revMode').textContent = mode;
     document.getElementById('revClass').textContent = document.getElementById('regClass').value;
-    document.getElementById('revBatch').textContent = document.getElementById('regBatch').value;
+    document.getElementById('revBatch').textContent = document.getElementById('regBatch').selectedOptions[0]?.textContent.trim() || 'Select a batch';
     document.getElementById('revAdmissionDate').textContent = document.getElementById('regAdmissionDate').value;
     document.getElementById('revNetPayable').textContent = formatINR(netTotal);
     document.getElementById('revPayingNow').textContent = formatINR(payingNow);
@@ -857,12 +933,21 @@
   })();
 
   @if ($errors->any())
+    @if ($isAdmission)
+    const stepFields = {
+      1: ['student_id'],
+      2: ['current_class', 'education_board', 'last_exam_marks', 'school_name', 'admission_date', 'learning_mode', 'selected_course', 'batch_id', 'discount_amount'],
+      3: ['admission_fee', 'payment_plan', 'paying_now', 'payment_mode', 'transaction_reference', 'payment_remarks'],
+      4: ['declaration']
+    };
+    @else
     const stepFields = {
       1: ['student_name', 'date_of_birth', 'gender', 'student_phone', 'whatsapp_phone', 'email', 'student_identifier', 'guardian_name', 'guardian_phone', 'guardian_relationship', 'street_address', 'city', 'district_state', 'pin_code'],
-      2: ['current_class', 'education_board', 'last_exam_marks', 'school_name', 'admission_date', 'learning_mode', 'selected_course', 'preferred_batch', 'discount_amount'],
+      2: ['current_class', 'education_board', 'last_exam_marks', 'school_name', 'admission_date', 'learning_mode', 'selected_course', 'batch_id', 'discount_amount'],
       3: ['student_photo', 'aadhaar_document', 'marksheet_document', 'signature_document', 'admission_fee', 'payment_plan', 'paying_now', 'payment_mode', 'transaction_reference', 'payment_remarks'],
       4: ['declaration']
     };
+    @endif
     const errorFields = @json($errors->keys());
     const errorStep = Object.keys(stepFields).find(step => errorFields.some(field => stepFields[step].includes(field)));
     if (errorStep) goToStep(Number(errorStep), false);

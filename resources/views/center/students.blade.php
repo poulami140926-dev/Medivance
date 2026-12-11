@@ -76,7 +76,7 @@
               </td>
               <td class="px-4 py-4">
                 <p class="font-semibold text-slate-700">{{ $student->course_name }}</p>
-                <p class="text-[10px] text-slate-400">{{ $student->learning_mode }} · {{ $student->preferred_batch }}</p>
+                <p class="text-[10px] text-slate-400">{{ $student->learning_mode }} · {{ $student->preferred_batch }}{{ $student->batch ? ' · ' . $student->batch->batch_code : '' }}</p>
               </td>
               <td class="px-4 py-4 font-semibold text-slate-700">₹{{ number_format($student->total_fee) }}</td>
               <td class="px-4 py-4">
@@ -94,7 +94,18 @@
               </td>
               <td class="px-5 py-4 text-right">
                 <div class="inline-flex items-center gap-1.5">
-                  <a href="{{ route('center.payments') }}"
+                  @if ($student->invoices->count() === 1)
+                    <a href="{{ route('center.invoices.show', $student->invoices->first()) }}"
+                      class="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-[11px] font-semibold text-blue-800 hover:bg-blue-100">
+                      <i class="bi bi-file-earmark-pdf mr-1"></i> View Invoice
+                    </a>
+                  @elseif ($student->invoices->count() > 1)
+                    <button type="button" onclick="openStudentInvoices('studentInvoices{{ $student->id }}')"
+                      class="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-[11px] font-semibold text-blue-800 hover:bg-blue-100">
+                      <i class="bi bi-file-earmark-pdf mr-1"></i> Invoices ({{ $student->invoices->count() }})
+                    </button>
+                  @endif
+                  <a href="{{ route('center.payments', ['student_id' => $student->id]) }}"
                     class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-[11px] font-semibold text-navy hover:bg-slate-50">
                     Collect Fee
                   </a>
@@ -117,10 +128,50 @@
       </table>
     </div>
   </div>
+
+  @foreach ($students->filter(fn ($student) => $student->invoices->count() > 1) as $student)
+    <div id="studentInvoices{{ $student->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4" onclick="if (event.target === this) closeStudentInvoices(this)">
+      <section role="dialog" aria-modal="true" aria-labelledby="studentInvoicesTitle{{ $student->id }}" class="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+        <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Invoice History</p>
+            <h2 id="studentInvoicesTitle{{ $student->id }}" class="mt-1 text-base font-extrabold text-navy">{{ $student->student_name }}</h2>
+          </div>
+          <button type="button" aria-label="Close invoice history" onclick="closeStudentInvoices(document.getElementById('studentInvoices{{ $student->id }}'))" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <ul class="mt-4 divide-y divide-slate-100">
+          @foreach ($student->invoices as $invoice)
+            <li class="flex items-center justify-between gap-4 py-3">
+              <div>
+                <p class="text-xs font-bold text-navy">{{ $invoice->invoice_number }}</p>
+                <p class="mt-0.5 text-[11px] text-slate-500">{{ $invoice->invoice_date->format('d M Y') }} · {{ $invoice->course_name }}</p>
+              </div>
+              <a href="{{ route('center.invoices.show', $invoice) }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-[11px] font-bold text-white hover:bg-blue-950">
+                <i class="bi bi-eye"></i> View PDF
+              </a>
+            </li>
+          @endforeach
+        </ul>
+      </section>
+    </div>
+  @endforeach
 @endsection
 
 @push('scripts')
 <script>
+  function openStudentInvoices(id) {
+    const modal = document.getElementById(id);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeStudentInvoices(modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
   function filterStudentsTable() {
     const q = document.getElementById('studentSearch').value.trim().toLowerCase();
     const course = document.getElementById('studentCourseFilter').value;

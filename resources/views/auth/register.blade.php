@@ -105,7 +105,8 @@
                         <input class="form-check-input" type="checkbox" id="terms" required>
 
                         <label class="form-check-label" for="terms">
-                            I agree to the Terms & Conditions
+                            I agree to the
+                            <a href="{{ route('terms') }}" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
                         </label>
                     </div>
                 </div>
