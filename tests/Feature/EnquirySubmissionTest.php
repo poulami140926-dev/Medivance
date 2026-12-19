@@ -4,12 +4,30 @@ namespace Tests\Feature;
 
 use App\Models\Enquiry;
 use App\Models\User;
+use App\Models\VisitorCounter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class EnquirySubmissionTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_visitor_counter_starts_at_317_and_increments_once_per_session(): void
+    {
+        $this->assertSame(317, VisitorCounter::main()->total_visits);
+
+        $this->get(route('home'))->assertOk();
+        $this->get(route('home'))->assertOk();
+
+        $this->assertSame(318, VisitorCounter::main()->fresh()->total_visits);
+
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('318');
+    }
 
     public function test_home_and_contact_pages_point_forms_to_submission_routes(): void
     {

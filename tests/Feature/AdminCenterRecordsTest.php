@@ -46,6 +46,24 @@ class AdminCenterRecordsTest extends TestCase
             ->assertRedirect(route('admin.login'));
 
         $this->actingAs($admin, 'admin')
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Total Students',
+                '>2</h3>',
+                'Total Centers',
+                '>2</h3>',
+                'Total Courses',
+                '>2</h3>',
+                'Total Enquiries',
+                '>0</h3>',
+            ], false)
+            ->assertSee($firstStudent->student_name)
+            ->assertSee($secondCenter->name)
+            ->assertDontSee('Scholarship Applications')
+            ->assertDontSee('Priya Banerjee');
+
+        $this->actingAs($admin, 'admin')
             ->get(route('admin.admissions.index'))
             ->assertOk()
             ->assertSee($firstStudent->student_name)
