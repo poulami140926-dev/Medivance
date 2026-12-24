@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Medivance Education | NEET JEE Coaching Institute')
+@section('title', 'Medivance Education | NEET JEE Coaching Institute | Best NEET Coaching Centre at Arambagh')
 
 @section('content')
 <!-- HERO SLIDER -->

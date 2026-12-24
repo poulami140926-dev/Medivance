@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Contact Us | Medivance Education')
+@section('title', 'Contact Us | Medivance Education | NEET JEE Coaching Institute | Best NEET Coaching Centre at Arambagh')
 
 @section('content')
 <div class="contact-page">

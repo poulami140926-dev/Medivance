@@ -1,5 +1,5 @@
 ﻿@extends('layouts.app')
-@section('title', 'Scholarship | Medivance Education')
+@section('title', 'Scholarship | Medivance Education | NEET JEE Coaching Institute | Best NEET Coaching Centre at Arambagh')
 @section('content')
     <div class="mstar-page">
         <section class="contact-banner">

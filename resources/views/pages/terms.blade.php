@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Terms & Conditions | Medivance Education')
+@section('title', 'Terms & Conditions | Medivance Education | NEET JEE Coaching Institute | Best NEET Coaching Centre at Arambagh')
 @section('meta_description', 'Medivance Education scholarship, admission, withdrawal, refund and course terms for the 2027–28 academic session.')
 
 @push('styles')
