@@ -292,7 +292,7 @@
                         </span>
 
                         <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password"
-                            inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" required>
+                            inputmode="numeric"  autocomplete="current-password" required>
 
                         <button type="button" class="password-toggle" onclick="togglePassword('password','eyeIcon')">
                             <i class="bi bi-eye" id="eyeIcon"></i>
