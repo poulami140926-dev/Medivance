@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login | Medivance Education</title>
-<link rel="icon" type="image/png" href="{{ asset('img/medivance.png') }}">
+<link rel="icon" type="image/png" href="{{ asset('img/favicon.png') }}">
+<link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
@@ -38,7 +41,7 @@ body { font-family: Inter, sans-serif; }
       <!-- Brand Header -->
       <div class="mb-7 flex flex-col items-center text-center">
         <a href="{{ route('home') }}" class="flex flex-col items-center gap-2">
-          <img src="{{ asset('img/medivance.png') }}" class="w-[250px] rounded-xl bg-white p-2 shadow-lg" alt="Medivance Education">
+          <img src="{{ asset('img/medivance.webp') }}" class="w-[250px] rounded-xl bg-white p-2 shadow-lg" alt="Medivance Education" width="520" height="174" decoding="async">
           <span class="text-[10px] font-semibold tracking-[3.5px] text-gold">ADMIN PORTAL</span>
         </a>
       </div>

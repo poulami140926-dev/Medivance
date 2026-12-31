@@ -22,13 +22,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('layouts.admin', function ($view): void {
-            $availableCourses = Course::available()->orderBy('name')->get();
-
-            $view->with('availableCourses', $availableCourses);
+            $view->with('availableCourses', Course::availableCached());
         });
 
         View::composer('layouts.center', function ($view): void {
-            $view->with('availableCourseCount', Course::available()->count());
+            $view->with('availableCourseCount', Course::availableCached()->count());
         });
     }
 }

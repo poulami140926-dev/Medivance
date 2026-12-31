@@ -5,7 +5,7 @@
 
   <!-- Brand -->
   <a href="{{ route('center.dashboard') }}" class="relative flex h-[92px] flex-col items-center justify-center gap-1.5 border-b border-white/10 px-4">
-    <img src="{{ asset('img/medivance.png') }}" class="max-h-[58px] w-full rounded-lg bg-white p-1.5 object-contain" alt="Medivance Education">
+    <img src="{{ asset('img/medivance.webp') }}" class="max-h-[58px] w-full rounded-lg bg-white p-1.5 object-contain" alt="Medivance Education" width="520" height="174" decoding="async">
     <span class="text-[9px] font-bold uppercase tracking-[2.6px] text-gold">Center Panel</span>
     <button type="button" onclick="event.preventDefault(); toggleCenterSidebar()"
       class="absolute right-2 top-2 rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white lg:hidden" aria-label="Close menu">

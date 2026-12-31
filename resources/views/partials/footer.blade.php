@@ -3,7 +3,7 @@
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-4 col-md-6">
-        <img src="{{ asset('img/medivance.png') }}" class="footer-logo" alt="Medivance Education" />
+        <img src="{{ asset('img/medivance.webp') }}" class="footer-logo" alt="Medivance Education" width="520" height="174" loading="lazy" decoding="async" />
         <p>
           Medivance Education provides focused preparation support for NEET
           and JEE aspirants through structured learning and practice.

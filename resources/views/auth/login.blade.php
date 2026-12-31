@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Login | Medivance Education</title>
-    <link rel="icon" type="image/png" href="{{ asset('img/medivance.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon.png') }}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -249,7 +252,7 @@
 
         <div class="login-card text-center">
 
-            <img src="{{ asset('img/medivance.png') }}" class="login-logo" alt="Medivance Education">
+            <img src="{{ asset('img/medivance.webp') }}" class="login-logo" alt="Medivance Education" width="520" height="174" decoding="async">
 
             <h2 class="login-title">Welcome Back!</h2>
 
@@ -318,7 +321,7 @@
 
     </section>
 
-    <script src="{{ asset('js/script.js') }}"></script>
+    <script defer src="{{ asset('js/script.min.js') }}?v={{ filemtime(public_path('js/script.min.js')) }}"></script>
 
 </body>
 

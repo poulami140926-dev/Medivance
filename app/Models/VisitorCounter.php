@@ -25,4 +25,13 @@ class VisitorCounter extends Model
             ['total_visits' => 317]
         );
     }
+
+    public static function recordVisit(): void
+    {
+        $updated = static::query()->where('key', 'main')->increment('total_visits');
+
+        if ($updated === 0) {
+            static::main()->increment('total_visits');
+        }
+    }
 }

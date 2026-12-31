@@ -7,7 +7,7 @@
 
         <!-- HERO -->
         <section class="contact-banner">
-            <img src="{{ asset('img/contact.png') }}" alt="Contact Medivance Education">
+            <img src="{{ asset('img/contact.webp') }}" alt="Contact Medivance Education" width="1600" height="533" fetchpriority="high" decoding="async">
         </section>
 
         <!-- CONTACT INFORMATION -->
@@ -89,7 +89,7 @@
 
                             <div class="contact-payment">
                                 <h5><i class="bi bi-qr-code-scan me-2"></i>Scan to Pay</h5>
-                                <img src="{{ asset('img/medivance-qr.jpeg') }}" alt="Medivance payment QR code">
+                                <img src="{{ asset('img/medivance-qr.webp') }}" alt="Medivance payment QR code" width="600" height="849" loading="lazy" decoding="async">
                                 <p>After payment, enter your <strong>Transaction ID</strong> in the form.</p>
                             </div>
 

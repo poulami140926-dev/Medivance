@@ -14,35 +14,39 @@ class CourseCatalogController extends Controller
 {
     public function index(): View
     {
-        $courses = Course::available()->orderBy('category')->orderBy('name')->get();
+        $courses = Course::availableCached()
+            ->sortBy([['category', 'asc'], ['name', 'asc']])
+            ->values();
 
         return view('pages.courses', compact('courses'));
     }
 
     public function contact(): View
     {
-        $courses = Course::available()->orderBy('name')->get();
+        $courses = Course::availableCached();
 
         return view('pages.contact', compact('courses'));
     }
 
     public function register(): View
     {
-        $courses = Course::available()->orderBy('name')->get();
+        $courses = Course::availableCached();
 
         return view('auth.register', compact('courses'));
     }
 
     public function centerIndex(): View
     {
-        $courses = Course::available()->orderBy('category')->orderBy('name')->get();
+        $courses = Course::availableCached()
+            ->sortBy([['category', 'asc'], ['name', 'asc']])
+            ->values();
 
         return view('center.courses', compact('courses'));
     }
 
     public function centerRegister(Request $request): View
     {
-        $courses = Course::available()->orderBy('name')->get();
+        $courses = Course::availableCached();
         $centerId = auth('center')->user()->studyCenter->id;
         $batches = CenterBatch::where('study_center_id', $centerId)
             ->where('status', 'Active')
@@ -64,7 +68,7 @@ class CourseCatalogController extends Controller
     public function centerAdmission(Request $request): View
     {
         $centerId = auth('center')->user()->studyCenter->id;
-        $courses = Course::available()->orderBy('name')->get();
+        $courses = Course::availableCached();
         $batches = CenterBatch::where('study_center_id', $centerId)
             ->where('status', 'Active')
             ->orderBy('name')

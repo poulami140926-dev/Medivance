@@ -47,16 +47,45 @@ class FinancialReportController extends Controller
             : Auth::guard('center')->user()->studyCenter->id;
         $centers = $isAdminReport ? StudyCenter::orderBy('name')->get(['id', 'name', 'code']) : collect();
 
-        $allReceipts = StudentReceipt::query()
+        $rangeReceipts = StudentReceipt::query()
             ->with(['student', 'invoice', 'studyCenter'])
             ->when($centerId, fn ($query) => $query->where('study_center_id', $centerId))
+            ->whereDate('receipt_date', '>=', $dateFrom)
+            ->whereDate('receipt_date', '<=', $dateTo)
             ->orderBy('receipt_date')
             ->orderBy('id')
             ->get();
 
         $admissionPaidByInvoice = [];
+        $invoiceIds = $rangeReceipts->pluck('student_invoice_id')->unique()->values();
+        if ($invoiceIds->isNotEmpty()) {
+            $invoiceAdmissionFees = $rangeReceipts
+                ->pluck('invoice.admission_fee', 'student_invoice_id');
+
+            $priorReceipts = StudentReceipt::query()
+                ->whereIn('student_invoice_id', $invoiceIds)
+                ->whereDate('receipt_date', '<', $dateFrom)
+                ->whereIn('fee_head', ['Admission Fee', 'Admission + Course Fee'])
+                ->orderBy('receipt_date')
+                ->orderBy('id')
+                ->get(['student_invoice_id', 'fee_head', 'amount']);
+
+            foreach ($priorReceipts as $prior) {
+                $invoiceId = $prior->student_invoice_id;
+                $paid = $admissionPaidByInvoice[$invoiceId] ?? 0;
+                if ($prior->fee_head === 'Admission Fee') {
+                    $admissionPaidByInvoice[$invoiceId] = $paid + $prior->amount;
+                } else {
+                    $admissionPaidByInvoice[$invoiceId] = $paid + min(
+                        $prior->amount,
+                        max(0, (int) ($invoiceAdmissionFees[$invoiceId] ?? 0) - $paid)
+                    );
+                }
+            }
+        }
+
         $allEntries = [];
-        foreach ($allReceipts as $receipt) {
+        foreach ($rangeReceipts as $receipt) {
             $invoiceId = $receipt->student_invoice_id;
             $admissionPaid = $admissionPaidByInvoice[$invoiceId] ?? 0;
             $admissionIncome = 0;
@@ -77,9 +106,6 @@ class FinancialReportController extends Controller
             }
 
             $date = $receipt->receipt_date->toDateString();
-            if ($date < $dateFrom || $date > $dateTo) {
-                continue;
-            }
 
             $description = $receipt->fee_head.' · '.$receipt->invoice->course_name;
             if ($receipt->transaction_reference) {

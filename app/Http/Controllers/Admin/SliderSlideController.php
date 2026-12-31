@@ -38,11 +38,7 @@ class SliderSlideController extends Controller
         // Create directory if it does not exist.
         File::ensureDirectoryExists($directory);
 
-        $file = $request->file('image');
-        $filename = $file->hashName();
-
-        // Save directly inside public/storage/slides.
-        $file->move($directory, $filename);
+        $filename = $this->storeOptimizedImage($request->file('image'), $directory);
 
         $imagePath = 'slides/' . $filename;
 
@@ -82,11 +78,7 @@ class SliderSlideController extends Controller
 
             File::ensureDirectoryExists($directory);
 
-            $file = $request->file('image');
-            $filename = $file->hashName();
-
-            // Save replacement image directly in public folder.
-            $file->move($directory, $filename);
+            $filename = $this->storeOptimizedImage($request->file('image'), $directory);
 
             $slide->image_path = 'slides/' . $filename;
         }
@@ -142,5 +134,57 @@ class SliderSlideController extends Controller
 
         // Old Laravel storage location.
         Storage::disk('public')->delete('slides/' . $filename);
+    }
+
+    /**
+     * Resize and convert uploaded slider images to WebP when GD WebP is available.
+     */
+    private function storeOptimizedImage(\Illuminate\Http\UploadedFile $file, string $directory): string
+    {
+        if (function_exists('imagewebp')) {
+            $realPath = $file->getRealPath();
+            $info = @getimagesize($realPath);
+            $mime = $info['mime'] ?? '';
+            $image = match ($mime) {
+                'image/png' => @imagecreatefrompng($realPath),
+                'image/jpeg' => @imagecreatefromjpeg($realPath),
+                'image/webp' => @imagecreatefromwebp($realPath),
+                default => false,
+            };
+
+            if ($image !== false) {
+                imagepalettetotruecolor($image);
+                imagealphablending($image, true);
+                imagesavealpha($image, true);
+
+                $width = imagesx($image);
+                $height = imagesy($image);
+                $maxWidth = 1600;
+
+                if ($width > $maxWidth) {
+                    $newWidth = $maxWidth;
+                    $newHeight = (int) round($height * ($maxWidth / $width));
+                    $resized = imagecreatetruecolor($newWidth, $newHeight);
+                    imagealphablending($resized, false);
+                    imagesavealpha($resized, true);
+                    $transparent = imagecolorallocatealpha($resized, 0, 0, 0, 127);
+                    imagefilledrectangle($resized, 0, 0, $newWidth, $newHeight, $transparent);
+                    imagecopyresampled($resized, $image, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
+                    imagedestroy($image);
+                    $image = $resized;
+                }
+
+                $filename = pathinfo($file->hashName(), PATHINFO_FILENAME) . '.webp';
+                imagewebp($image, $directory . DIRECTORY_SEPARATOR . $filename, 82);
+                imagedestroy($image);
+
+                return $filename;
+            }
+        }
+
+        $filename = $file->hashName();
+        $file->move($directory, $filename);
+
+        return $filename;
     }
 }

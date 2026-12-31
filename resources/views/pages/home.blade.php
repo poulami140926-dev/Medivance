@@ -19,7 +19,8 @@
       <div class="carousel-inner">
         @foreach ($slides as $slide)
           <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-            <img src="{{ $slide->image_url }}" class="d-block w-100 hero-slide-img" alt="{{ $slide->alt_text }}" />
+            <img src="{{ $slide->image_url }}" class="d-block w-100 hero-slide-img" alt="{{ $slide->alt_text }}"
+              @if ($loop->first) fetchpriority="high" decoding="async" @else loading="lazy" decoding="async" @endif />
           </div>
         @endforeach
       </div>
@@ -74,7 +75,7 @@
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <div class="intro-image">
-            <img src="{{ asset('img/about.png') }}" alt="Students studying together" />
+            <img src="{{ asset('img/about.webp') }}" alt="Students studying together" width="1000" height="640" loading="lazy" decoding="async" />
 
             <div class="intro-experience">
               <strong>LEARN</strong>
@@ -209,7 +210,7 @@
             </a>
           </div>
           <div class="programme-feature-art" aria-hidden="true">
-            <img class="programme-art-image" src="{{ asset('img/neet-heart.png') }}" alt="" />
+            <img class="programme-art-image" src="{{ asset('img/neet-heart.webp') }}" alt="" width="614" height="901" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -223,7 +224,7 @@
             </a>
           </div>
           <div class="programme-feature-art" aria-hidden="true">
-            <img class="programme-engineering-art" src="{{ asset('img/jee-engineering.png') }}" alt="" />
+            <img class="programme-engineering-art" src="{{ asset('img/jee-engineering.webp') }}" alt="" width="512" height="512" loading="lazy" decoding="async" />
            
           </div>
         </article>
@@ -280,7 +281,7 @@
           <div class="student-decoration student-circle"></div>
           <div class="student-decoration student-circle2"></div>
 
-          <img src="{{ asset('img/stud1.png') }}" alt="Medivance Students" class="academic-students-img" />
+          <img src="{{ asset('img/stud1.webp') }}" alt="Medivance Students" class="academic-students-img" width="800" height="1421" loading="lazy" decoding="async" />
 
           <div class="student-bottom-text">
             <div class="student-cap-icon">
@@ -413,9 +414,7 @@
         <!-- Vaishnavi Bharadwaj -->
         <div class="col-md-5 col-lg-4">
           <div class="faculty-card">
-            <div class="faculty-photo">
-              <img src="" alt="Vaishnavi Bharadwaj" />
-            </div>
+            <div class="faculty-photo"></div>
             <div class="faculty-info">
               <h5>Vaishnavi Bharadwaj</h5>
               <p>Biology Faculty</p>
@@ -426,9 +425,7 @@
         <!-- Rohit Kumar Yadav -->
         <div class="col-md-5 col-lg-4">
           <div class="faculty-card">
-            <div class="faculty-photo">
-              <img src="" alt="Rohit Kumar Yadav" />
-            </div>
+            <div class="faculty-photo"></div>
             <div class="faculty-info">
               <h5>Rohit Kumar Yadav</h5>
               <p>MBBS – 1st Year</p>
@@ -653,8 +650,6 @@
       <div class="row g-4">
         <div class="col-md-4">
           <div class="blog-card">
-            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=80"
-              alt="Study books" />
             <div class="blog-content">
               <small>STUDY TIPS</small>
               <h5>How To Build A Consistent Study Routine</h5>
@@ -669,8 +664,6 @@
 
         <div class="col-md-4">
           <div class="blog-card">
-            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80"
-              alt="Exam preparation" />
             <div class="blog-content">
               <small>EXAM PREPARATION</small>
               <h5>Smart Ways To Prepare For Competitive Exams</h5>
@@ -685,8 +678,6 @@
 
         <div class="col-md-4">
           <div class="blog-card">
-            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80"
-              alt="Student learning" />
             <div class="blog-content">
               <small>STUDENT GUIDANCE</small>
               <h5>Why Conceptual Understanding Matters</h5>
@@ -800,7 +791,7 @@
 
           <div class="contact-payment">
             <h5><i class="bi bi-qr-code-scan me-2"></i>Scan to Pay</h5>
-            <img src="{{ asset('img/medivance-qr.jpeg') }}" alt="Medivance payment QR code">
+            <img src="{{ asset('img/medivance-qr.webp') }}" alt="Medivance payment QR code" width="600" height="849" loading="lazy" decoding="async">
             <p>After payment, enter your <strong>Transaction ID</strong> in the form.</p>
           </div>
         </div>

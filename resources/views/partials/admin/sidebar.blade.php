@@ -3,7 +3,7 @@
 class="sidebar fixed left-0 top-0 z-40 flex h-screen w-[255px] flex-col bg-[#091e3d]">
 
   <a href="{{ route('home') }}" class="relative flex h-[86px] items-center justify-center border-b border-white/10 px-4">
-    <img src="{{ asset('img/medivance.png') }}" class="max-h-[58px] w-full rounded-lg bg-white p-1.5 object-contain" alt="Medivance Education">
+    <img src="{{ asset('img/medivance.webp') }}" class="max-h-[58px] w-full rounded-lg bg-white p-1.5 object-contain" alt="Medivance Education" width="520" height="174" decoding="async">
     <button type="button" onclick="event.preventDefault(); toggleSidebar()" class="absolute right-2 top-2 text-white md:hidden">✕</button>
   </a>
 

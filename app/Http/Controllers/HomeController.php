@@ -15,16 +15,12 @@ class HomeController extends Controller
         $sessionKey = 'medivance_visitor_counted';
 
         if (! $request->session()->has($sessionKey)) {
-            VisitorCounter::main()->increment('total_visits');
+            VisitorCounter::recordVisit();
             $request->session()->put($sessionKey, true);
         }
 
-        $slides = SliderSlide::query()
-            ->where('is_active', true)
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
-        $courses = Course::available()->orderBy('name')->get();
+        $slides = SliderSlide::activeCached();
+        $courses = Course::availableCached();
 
         return view('pages.home', compact('slides', 'courses'));
     }

@@ -8,6 +8,7 @@ use App\Models\Enquiry;
 use App\Models\Student;
 use App\Models\StudyCenter;
 use App\Models\VisitorCounter;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -46,14 +47,21 @@ class DashboardController extends Controller
             ];
         });
 
+        $driver = DB::connection()->getDriverName();
+        $monthExpr = $driver === 'sqlite'
+            ? "strftime('%Y-%m', created_at)"
+            : "DATE_FORMAT(created_at, '%Y-%m')";
+
         $studentCountsByMonth = Student::query()
             ->whereBetween('created_at', [$periodStart, $periodEnd])
-            ->get(['created_at'])
-            ->countBy(fn (Student $student): string => $student->created_at->format('Y-m'));
+            ->selectRaw("{$monthExpr} as month_key, COUNT(*) as total")
+            ->groupBy('month_key')
+            ->pluck('total', 'month_key');
         $enquiryCountsByMonth = Enquiry::query()
             ->whereBetween('created_at', [$periodStart, $periodEnd])
-            ->get(['created_at'])
-            ->countBy(fn (Enquiry $enquiry): string => $enquiry->created_at->format('Y-m'));
+            ->selectRaw("{$monthExpr} as month_key, COUNT(*) as total")
+            ->groupBy('month_key')
+            ->pluck('total', 'month_key');
 
         $monthlyAdmissions = $monthRows->map(fn (array $month): array => [
             'label' => $month['label'],

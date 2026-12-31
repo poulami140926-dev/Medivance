@@ -4,7 +4,7 @@
 
 @section('content')
 <section class="faculty-page-banner">
-        <img src="{{ asset('img/banner.png') }}" alt="Medivance Education Faculty">
+        <img src="{{ asset('img/banner.webp') }}" alt="Medivance Education Faculty" width="1600" height="533" fetchpriority="high" decoding="async">
     </section>
 
     <!-- OUR FACULTY SECTION -->

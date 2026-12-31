@@ -251,9 +251,13 @@ img {
     line-height: 1.9;
 }
 
-/* =========================
-   ABOUT SECTION
-========================= */
+/* Ensure banner and visual images preserve aspect ratio with width/height attributes */
+.contact-banner img,
+.faculty-page-banner img,
+.mv-about-visual img,
+.login-logo {
+    height: auto;
+}
 
 .intro-image {
     position: relative;
@@ -261,6 +265,7 @@ img {
 
 .intro-image img {
     width: 100%;
+    height: auto;
     /*height: 420px;*/
     object-fit: cover;
     border-radius: 7px;
@@ -1233,6 +1238,15 @@ img {
     .hero-section .carousel-indicators {
         margin-bottom: 12px;
     }
+}
+
+.hero-arrow .carousel-control-prev-icon,
+.hero-arrow .carousel-control-next-icon {
+    background-color: rgba(11, 35, 71, 0.55);
+    border-radius: 50%;
+    background-size: 55% 55%;
+    width: 40px;
+    height: 40px;
 }
 
 /* Extra Small Mobile */
@@ -3096,6 +3110,7 @@ img {
 .contact-payment img {
     display: block;
     width: min(100%, 220px);
+    height: auto;
     margin: 0 auto;
     padding: 10px;
     border: 2px solid #fff;
@@ -3648,7 +3663,10 @@ img {
     border: 1px solid #e1e7ec;
     border-radius: 9px;
     background-color: #f8fafc;
-    padding: 11px;
+    padding: 11px 2.25rem 11px 11px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
 }
 
 .form-select:focus {
@@ -4681,7 +4699,7 @@ img {
 }
 
 .wave-bg-section {
-    background: url('../img/bg.jpg') center center / cover no-repeat;
+    background: url('../img/bg.webp') center center / cover no-repeat;
 
     clip-path: polygon(0 0,
             100% 0,
@@ -4707,7 +4725,7 @@ img {
     border-radius: 22px;
     overflow: hidden;
 
-    background-image: url('../img/bg1.png');
+    background-image: url('../img/bg1.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -5121,13 +5139,13 @@ img {
             rgba(239, 247, 255, .98) 0%,
             rgba(239, 247, 255, .95) 45%,
             rgba(239, 247, 255, .15) 100%),
-        url('../img/ban.png');
+        url('../img/ban.webp');
 }
 
 /* Offline classroom background */
 .offline-hero {
     background-image:
-        linear-gradient(90deg, rgba(239, 247, 255, .98) 0%, rgb(255 255 255 / 0%) 45%, rgba(239, 247, 255, .15) 100%), url(../img/ban2.png)
+        linear-gradient(90deg, rgba(239, 247, 255, .98) 0%, rgb(255 255 255 / 0%) 45%, rgba(239, 247, 255, .15) 100%), url(../img/ban2.webp)
 }
 
 .programme-hero-content {
@@ -5585,7 +5603,7 @@ img {
         background-image:
             linear-gradient(rgba(239, 247, 255, .92),
                 rgba(239, 247, 255, .90)),
-            url('../img/online-student-banner.jpg');
+            url('../img/ban3.webp');
     }
 
     .programme-hero h2 {
@@ -5697,7 +5715,7 @@ img {
     overflow: hidden;
 
     background-image:
-        linear-gradient(90deg, #fff 0%, rgb(239 247 255 / 0%) 42%, rgb(239 247 255 / 0%) 60%, rgba(239, 247, 255, 0.08) 100%), url(../img/ban3.png);
+        linear-gradient(90deg, #fff 0%, rgb(239 247 255 / 0%) 42%, rgb(239 247 255 / 0%) 60%, rgba(239, 247, 255, 0.08) 100%), url(../img/ban3.webp);
 
     background-size: cover;
     background-position: center;
@@ -5744,7 +5762,7 @@ img {
             linear-gradient(90deg,
                 rgba(239, 247, 255, 0.97),
                 rgba(239, 247, 255, 0.85)),
-            url("../img/ban3.png");
+            url("../img/ban3.webp");
     }
 
     .online-hero h2 {
@@ -6519,7 +6537,7 @@ img {
 .about-hero {
     position: relative;
     background:
-        linear-gradient( 90deg, rgb(249 249 249 / 0%) 0%, rgb(5 54 125 / 0%) 45%, rgb(5 54 125 / 0%) 100% ), url(../img/abt.png);
+        linear-gradient( 90deg, rgb(249 249 249 / 0%) 0%, rgb(5 54 125 / 0%) 45%, rgb(5 54 125 / 0%) 100% ), url(../img/abt.webp);
 
     background-size: cover;
     background-position: center;
@@ -6536,7 +6554,7 @@ img {
             rgba(235, 246, 255, 0.92),
             rgba(235, 246, 255, 0.92)
         ),
-        url("../img/why.png");
+        url("../img/why.webp");
 
     background-size: cover;
     background-position: center;
@@ -6902,7 +6920,7 @@ img {
             rgba(3, 40, 104, .88) 42%,
             rgba(3, 35, 88, .25) 100%
         ),
-        url("../img/hero-classroom.png");
+        url("../img/hero-classroom.webp");
 
     background-size: cover;
     background-position: center;
@@ -7534,7 +7552,7 @@ img {
 .why-section {
     position: relative;
     padding: 70px 0 85px;
-    background-image: url("../img/why.png");
+    background-image: url("../img/why.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

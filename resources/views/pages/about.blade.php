@@ -153,7 +153,7 @@
 
             <div class="mv-about-visual">
 
-              <img src="{{ asset('img/about.png') }}" alt="Medivance Classroom Teaching">
+              <img src="{{ asset('img/about.webp') }}" alt="Medivance Classroom Teaching" width="1000" height="640" loading="lazy" decoding="async">
 
               <!-- IMAGE CAPTION -->
               <div class="mv-about-caption">
@@ -346,7 +346,7 @@
         <div class="col-lg-6">
           <div class="scholarship-box h-100 d-flex flex-column justify-content-center">
 
-            <img src="{{ asset('img/schol.png') }}" alt="M-Star Scholarship" class="scholarship-banner-img">
+            <img src="{{ asset('img/schol.webp') }}" alt="M-Star Scholarship" class="scholarship-banner-img" width="1000" height="816" loading="lazy" decoding="async">
 
             <div class="scholarship-content">
               

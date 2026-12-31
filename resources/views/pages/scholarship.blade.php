@@ -3,7 +3,7 @@
 @section('content')
     <div class="mstar-page">
         <section class="contact-banner">
-            <img src="{{ asset('img/schl.png') }}" alt="Contact Medivance Education">
+            <img src="{{ asset('img/schl.webp') }}" alt="M-STAR Scholarship Test" width="1600" height="666" fetchpriority="high" decoding="async">
         </section>
         <!-- QUICK DETAILS -->
         <div class="quick-details">
@@ -145,7 +145,7 @@
                     <div class="col-md-6 col-lg-3">
                         <div class="reward-card">
                             <div class="reward-icon">
-                                <img src="{{ asset('img/schol.gif') }}">
+                                <img src="{{ asset('img/schol.gif') }}" alt="Scholarship reward" loading="lazy" decoding="async">
                             </div>
                             <h5>100% Scholarship</h5>
                             <p>
@@ -157,7 +157,7 @@
                     <div class="col-md-6 col-lg-3">
                         <div class="reward-card">
                             <div class="reward-icon">
-                                <img src="{{ asset('img/medel.gif') }}">
+                                <img src="{{ asset('img/medel.gif') }}" alt="Merit medal" loading="lazy" decoding="async">
                             </div>
                             <h5>Merit Recognition</h5>
                             <p>
@@ -169,7 +169,7 @@
                     <div class="col-md-6 col-lg-3">
                         <div class="reward-card">
                             <div class="reward-icon">
-                                <img src="{{ asset('img/prize.gif') }}">
+                                <img src="{{ asset('img/prize.gif') }}" alt="Exciting prizes" loading="lazy" decoding="async">
                             </div>
                             <h5>Exciting Prizes</h5>
                             <p>
@@ -181,7 +181,7 @@
                     <div class="col-md-6 col-lg-3">
                         <div class="reward-card">
                             <div class="reward-icon">
-                                <img src="{{ asset('img/cap.gif') }}">
+                                <img src="{{ asset('img/cap.gif') }}" alt="Expert guidance" loading="lazy" decoding="async">
                             </div>
                             <h5>Expert Guidance</h5>
                             <p>

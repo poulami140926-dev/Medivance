@@ -6,7 +6,7 @@
 <!-- REVIEWS PAGE -->
 
     <section class="contact-banner">
-        <img src="{{ asset('img/review.png') }}" alt="Contact Medivance Education">
+        <img src="{{ asset('img/review.webp') }}" alt="Medivance Education Student Reviews" width="1600" height="533" fetchpriority="high" decoding="async">
     </section>
 
 
