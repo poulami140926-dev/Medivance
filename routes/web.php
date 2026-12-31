@@ -35,6 +35,12 @@ Route::post('/login', [StudentPortalController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('student.login.submit');
 Route::middleware('auth:student')->group(function () {
+    Route::get('/student/dashboard', [StudentPortalController::class, 'dashboard'])->name('student.dashboard');
+    Route::get('/student/exam', [StudentPortalController::class, 'exam'])->name('student.exam');
+    Route::get('/student/results', [StudentPortalController::class, 'results'])->name('student.results');
+    Route::get('/student/profile', [StudentPortalController::class, 'profile'])->name('student.profile');
+    Route::get('/student/settings', [StudentPortalController::class, 'settings'])->name('student.settings');
+    Route::post('/student/settings/password', [StudentPortalController::class, 'updatePassword'])->name('student.settings.password');
     Route::get('/my-account', [StudentPortalController::class, 'account'])->name('student.account');
     Route::get('/my-account/invoices/{invoice}', [StudentPortalController::class, 'invoice'])->name('student.invoices.show');
     Route::get('/my-account/receipts/{receipt}', [StudentPortalController::class, 'receipt'])->name('student.receipts.show');

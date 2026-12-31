@@ -42,7 +42,7 @@
 
       <div class="col-lg-3 col-md-6">
         <h5>CONTACT</h5>
-        <p><i class="bi bi-geo-alt me-2"></i>Your Institute Address</p>
+        <p><i class="bi bi-geo-alt me-2"></i>SSH 2, Rabindrapally, Arambag, 712601, WB, IN</p>
         <p><i class="bi bi-telephone me-2"></i> @include('partials.phone-numbers')</p>
         <p>
           <i class="bi bi-envelope me-2"></i>info@medivanceedu.in

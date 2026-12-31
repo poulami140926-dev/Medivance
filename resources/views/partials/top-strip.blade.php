@@ -7,8 +7,8 @@
     </div>
     <div>
       <a href="{{ route('contact') }}">Admission Enquiry</a>
-      <a href="{{ Auth::guard('student')->check() ? route('student.account') : route('login') }}">
-        {{ Auth::guard('student')->check() ? 'My Account' : 'Student Login' }}
+      <a href="{{ Auth::guard('student')->check() ? route('student.dashboard') : route('login') }}">
+        {{ Auth::guard('student')->check() ? 'Student Portal' : 'Student Login' }}
       </a>
       <a href="{{ route('center.login') }}">Center Login</a>
     </div>

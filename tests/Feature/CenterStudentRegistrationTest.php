@@ -171,7 +171,7 @@ class CenterStudentRegistrationTest extends TestCase
         $this->post(route('student.login.submit'), [
             'student_phone' => $student->student_phone,
             'password' => $password,
-        ])->assertRedirect(route('student.account'));
+        ])->assertRedirect(route('student.dashboard'));
 
         $this->get(route('student.account'))
             ->assertOk()
@@ -200,7 +200,7 @@ class CenterStudentRegistrationTest extends TestCase
         $this->post(route('student.login.submit'), [
             'student_phone' => $student->student_phone,
             'password' => $alternatePassword,
-        ])->assertRedirect(route('student.account'));
+        ])->assertRedirect(route('student.dashboard'));
         $this->get(route('student.account'))
             ->assertOk()
             ->assertSee('Second Student')

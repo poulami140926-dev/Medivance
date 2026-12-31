@@ -87,6 +87,49 @@ class AdminCourseTest extends TestCase
             ->assertDontSee('Inactive Physics');
     }
 
+    public function test_public_course_catalog_separates_classroom_and_online_programmes(): void
+    {
+        $createCourse = function (string $name, string $code, string $deliveryMode, ?int $offlineFee, ?int $onlineFee): void {
+            Course::create([
+                'name' => $name,
+                'code' => $code,
+                'category' => 'NEET',
+                'target_class' => 'Class XI',
+                'duration' => '1 Year',
+                'delivery_mode' => $deliveryMode,
+                'description' => $name . ' preparation.',
+                'offline_fee' => $offlineFee,
+                'online_fee' => $onlineFee,
+                'admission_fee' => 2500,
+                'icon' => 'bi-book',
+                'status' => 'Active',
+                'is_published' => true,
+            ]);
+        };
+
+        $createCourse('Classroom Biology', 'MV-26-2001', 'Offline Classroom Only', 25000, null);
+        $createCourse('Online Physics', 'MV-26-2002', 'Online Live Only', null, 18000);
+        $createCourse('Hybrid Chemistry', 'MV-26-2003', 'Both Offline & Online', 30000, 20000);
+
+        $content = $this->get(route('courses'))->assertOk()->getContent();
+        $classroomStart = strpos($content, '<div class="course-catalog-grid" id="classroom-courses">');
+        $onlineStart = strpos($content, '<div class="course-catalog-grid" id="online-courses">');
+
+        $this->assertNotFalse($classroomStart);
+        $this->assertNotFalse($onlineStart);
+        $classroomSection = substr($content, $classroomStart, $onlineStart - $classroomStart);
+        $onlineSection = substr($content, $onlineStart);
+
+        $this->assertStringContainsString('Classroom Biology', $classroomSection);
+        $this->assertStringContainsString('Hybrid Chemistry', $classroomSection);
+        $this->assertStringNotContainsString('Online Physics', $classroomSection);
+        $this->assertStringContainsString('Online Physics', $onlineSection);
+        $this->assertStringContainsString('Hybrid Chemistry', $onlineSection);
+        $this->assertStringNotContainsString('Classroom Biology', $onlineSection);
+        $this->assertStringContainsString('₹25,000', $classroomSection);
+        $this->assertStringContainsString('₹18,000', $onlineSection);
+    }
+
     public function test_course_code_must_be_unique(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
