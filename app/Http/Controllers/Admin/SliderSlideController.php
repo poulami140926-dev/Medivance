@@ -33,14 +33,7 @@ class SliderSlideController extends Controller
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
-        $directory = public_path('storage/slides');
-
-        // Create directory if it does not exist.
-        File::ensureDirectoryExists($directory);
-
-        $filename = $this->storeOptimizedImage($request->file('image'), $directory);
-
-        $imagePath = 'slides/' . $filename;
+        $imagePath = $this->storeOptimizedImage($request->file('image'));
 
         SliderSlide::create([
             'alt_text' => $validated['alt_text'],
@@ -74,13 +67,7 @@ class SliderSlideController extends Controller
         $oldImagePath = $slide->image_path;
 
         if ($request->hasFile('image')) {
-            $directory = public_path('storage/slides');
-
-            File::ensureDirectoryExists($directory);
-
-            $filename = $this->storeOptimizedImage($request->file('image'), $directory);
-
-            $slide->image_path = 'slides/' . $filename;
+            $slide->image_path = $this->storeOptimizedImage($request->file('image'));
         }
 
         $slide->alt_text = $validated['alt_text'];
@@ -139,7 +126,7 @@ class SliderSlideController extends Controller
     /**
      * Resize and convert uploaded slider images to WebP when GD WebP is available.
      */
-    private function storeOptimizedImage(\Illuminate\Http\UploadedFile $file, string $directory): string
+    private function storeOptimizedImage(\Illuminate\Http\UploadedFile $file): string
     {
         if (function_exists('imagewebp')) {
             $realPath = $file->getRealPath();
@@ -174,17 +161,20 @@ class SliderSlideController extends Controller
                     $image = $resized;
                 }
 
-                $filename = pathinfo($file->hashName(), PATHINFO_FILENAME) . '.webp';
-                imagewebp($image, $directory . DIRECTORY_SEPARATOR . $filename, 82);
+                ob_start();
+                imagewebp($image, null, 82);
+                $webpData = ob_get_clean();
                 imagedestroy($image);
 
-                return $filename;
+                if ($webpData !== false && $webpData !== '') {
+                    $path = 'slides/' . pathinfo($file->hashName(), PATHINFO_FILENAME) . '.webp';
+                    Storage::disk('public')->put($path, $webpData);
+
+                    return $path;
+                }
             }
         }
 
-        $filename = $file->hashName();
-        $file->move($directory, $filename);
-
-        return $filename;
+        return $file->store('slides', 'public');
     }
 }
